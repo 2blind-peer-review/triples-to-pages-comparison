@@ -1,0 +1,105 @@
+{
+  "criteria": [
+    {
+      "id": "online",
+      "name": "Endpoint independence",
+      "short": "Endpoint independence",
+      "description": "Can the site be published and used without a live SPARQL endpoint?",
+      "scale": [
+        { "level": 0, "label": "Endpoint at run time, no handling", "description": "Blank or broken pages, silent failure." },
+        { "level": 1, "label": "Endpoint at run time, minimal handling", "description": "Generic error, the interface stops working." },
+        { "level": 2, "label": "Endpoint at run time, robust failure handling", "description": "Clear error messages, partial rendering or cached content." },
+        { "level": 3, "label": "Endpoint at build time only", "description": "The published site is static and independent of it." },
+        { "level": 4, "label": "Static only", "description": "The site is built from RDF files and needs no endpoint at build or run time." },
+        { "level": 5, "label": "Works either way", "description": "Static output with no endpoint, or live data from an endpoint, at the publisher's choice." }
+      ]
+    },
+    {
+      "id": "views",
+      "name": "Visualisation & other views",
+      "short": "Views",
+      "description": "Graph view, facets, maps, timelines, tables.",
+      "scale": [
+        { "level": 0, "label": "No usable view", "description": "No usable view of the data." },
+        { "level": 1, "label": "Hard to read", "description": "Data shown but hard to read: raw URIs, missing or partial values, whatever the number of views." },
+        { "level": 2, "label": "Readable static pages", "description": "Labels instead of raw URIs, complete values, no interaction beyond links." },
+        { "level": 3, "label": "Readable, limited interaction", "description": "Readable, plus either interaction (search, filters, navigation) on a single view, or several view types without interaction." },
+        { "level": 4, "label": "Interactive but uncoordinated", "description": "Several view types, interactive and readable, but not matched to the data or not coordinated." },
+        { "level": 5, "label": "Coordinated, data-matched views", "description": "Several view types, interactive, chosen to fit the data (e.g. maps for places, timelines for dates) and coordinated: a selection in one view updates the others. Readable labels throughout." }
+      ]
+    },
+    {
+      "id": "ld",
+      "name": "Linked Data compliance",
+      "short": "LD compliance",
+      "description": "Dereferenceable URIs, content negotiation, RDF serialisations per entity.",
+      "scale": [
+        { "level": 0, "label": "No stable page per entity", "description": "No URL to link to or cite." },
+        { "level": 1, "label": "Stable pages, no RDF", "description": "Stable entity pages, with no RDF exposed." },
+        { "level": 2, "label": "Stable pages, graph-level RDF", "description": "Stable entity pages, with RDF only for the whole graph (dump or SPARQL endpoint)." },
+        { "level": 3, "label": "One RDF serialisation per entity", "description": "Downloadable from its page." },
+        { "level": 4, "label": "Machine-readable per entity", "description": "Content negotiation in at least one RDF format, or several RDF serialisations per entity as files, linked from the page (e.g. an HTML alternate link)." },
+        { "level": 5, "label": "Full Linked Data", "description": "Entity URIs resolve to their pages, and content negotiation returns HTML or RDF (several serialisations) from the same URI." }
+      ]
+    },
+    {
+      "id": "extensibility",
+      "name": "Extensibility",
+      "short": "Extensibility",
+      "description": "Mechanism (templates, components, plugins) and effort needed to add a new view.",
+      "scale": [
+        { "level": 0, "label": "Not extensible", "description": "The code is closed or the views cannot be changed." },
+        { "level": 1, "label": "Open code, no extension mechanism", "description": "Extending means editing the core code, without documentation." },
+        { "level": 2, "label": "Code mechanism, little guidance", "description": "Extending requires code; the tool declares an extension mechanism, but offers little guidance and no examples." },
+        { "level": 3, "label": "Code mechanism with examples, or undocumented config", "description": "Extending requires code, through a documented mechanism with clear guidelines and concrete reuse examples. Or: extending works through configuration, but documentation is limited and there are no examples." },
+        { "level": 4, "label": "Config and documented code, unproven", "description": "New views can be added through configuration, without code, and a documented code mechanism covers the rest, with clear guidelines. No concrete reuse examples, or extending takes substantial effort." },
+        { "level": 5, "label": "Config and documented code, proven in reuse", "description": "New views can be added through configuration, without code; more complex changes use a documented code mechanism (templates, components, plugins). Clear extension guidelines exist, and concrete third-party reuses show that extending works in practice." }
+      ]
+    },
+    {
+      "id": "versatility",
+      "name": "Versatility",
+      "short": "Versatility",
+      "description": "How well the tool handles graphs of different size and data-model complexity.",
+      "scale": [
+        { "level": 0, "label": "Cannot handle any tested graph", "description": "Cannot handle any of the tested graphs in a usable way." },
+        { "level": 1, "label": "Works on only one graph type", "description": "Works on only one type of graph: it fails or becomes unusable on the other, by size or by data model." },
+        { "level": 2, "label": "Both limits: slow and loses granularity", "description": "Handles all tested graphs, but with both limits: slow on the larger graph and losing granularity on the complex one." },
+        { "level": 3, "label": "Only one clear limit: performance or granularity", "description": "Handles all tested graphs, with one clear limit: either performance degrades noticeably on the larger graph (long build or load times), or part of the granularity of the more complex model is lost (e.g. flattened levels, hidden relations)." },
+        { "level": 4, "label": "Full granularity, substantial adaptation needed", "description": "Handles all tested graphs with full granularity and acceptable performance, but moving between them requires substantial adaptation (new configuration, templates or queries)." },
+        { "level": 5, "label": "Full granularity, stable, little adaptation", "description": "Handles all tested graphs, from small to medium and from simple to complex data models, keeping the full granularity of the data (or enriching it, e.g. with views specific to the model), with stable performance and little adaptation work." }
+      ],
+      "note": "Build times, load times and the largest graph handled are reported in each tool's observations."
+    },
+    {
+      "id": "maintenance",
+      "name": "Maintenance & documentation",
+      "short": "Maintenance",
+      "description": "Can a technically skilled user fully understand, use and maintain the tool?",
+      "scale": [
+        { "level": 0, "label": "Not public, or no documentation", "description": "Code not publicly available, or no documentation." },
+        { "level": 1, "label": "README only, or no licence", "description": "Open code, but only introductory documentation (a short README) or no explicit licence." },
+        { "level": 2, "label": "Basic docs, no versioning or inactive", "description": "Open code with an explicit licence; documentation limited to installation and basic usage; no versioned releases or no recent activity." },
+        { "level": 3, "label": "Partial docs, or complete but unmaintained", "description": "Open code with an explicit licence and versioned releases; technical documentation covers installation and configuration, but not architecture, API or limits. Or: complete documentation, but no maintenance in the last two years." },
+        { "level": 4, "label": "Complete docs, versioned, closed community", "description": "Open code with an explicit licence; complete technical documentation; versioned releases; active maintenance, but issues left largely unanswered or no contribution guidelines." },
+        { "level": 5, "label": "Complete docs, versioned, active community", "description": "Open code with an explicit licence; complete technical documentation (architecture, configuration, API, known limits); versioned releases with changelog and a citable reference (DOI or paper); active maintenance and community: issues answered, contribution guidelines." }
+      ],
+      "note": "Assessed for users with the required technical skills; accessibility for non-developers is criterion 7. Active means at least one commit or release in the last 12 months; last commit and release dates are reported in each tool's observations."
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility for non-developers",
+      "short": "Accessibility",
+      "description": "Can someone without programming or server skills publish a site with the tool?",
+      "scale": [
+        { "level": 0, "label": "Means developing software from scratch", "description": "Building a site means developing software, in several languages and with its own server infrastructure; no beginner material." },
+        { "level": 1, "label": "Coding or server administration required", "description": "Writing code in at least one language, or administering a server; documentation for developers only." },
+        { "level": 2, "label": "No code, but several technical requirements", "description": "No programming, but several technical skills or tools are needed (a local SPARQL endpoint, API keys, Git LFS, a powerful machine); documentation is mostly technical." },
+        { "level": 3, "label": "Config and command line, guided — or GUI needing a server", "description": "No programming, but editing configuration files and using the command line; a standard laptop, no endpoint or server. A step-by-step beginner guide is available. Or: a graphical interface, but an endpoint or server must be set up." },
+        { "level": 4, "label": "No code, single-format beginner material", "description": "No programming and no command line; a standard laptop and free hosting are enough. Beginner material in plain language, but in a single format." },
+        { "level": 5, "label": "No code, multi-format beginner material", "description": "No programming and no command line (graphical interface, web form or ready-to-fork template); a standard laptop and free hosting are enough. Beginner material in several formats (video, illustrated step-by-step guides, workshops or courses)." }
+      ],
+      "note": "Assessed on skills, infrastructure and beginner support. Each tool's observations report the time needed to obtain a first working site and whether the tool's accessibility claims match what was observed."
+    }
+  ]
+}

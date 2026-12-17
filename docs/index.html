@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Triples to Pages</title>
+<meta name="description" content="Comparing web interface generators for small and medium semantic research graphs — IRCDL 2027.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-mark" href="#top" aria-label="Back to top">triples → pages</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="nav-links">
+    <a href="#purpose">Purpose</a>
+    <a href="#criteria">Criteria</a>
+    <a href="#tools">Tools</a>
+    <a href="#results">Results</a>
+    <a class="nav-repo" href="https://github.com/2blind-peer-review/triples-to-pages-comparison" target="_blank" rel="noopener">Repository ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section id="hero" class="hero">
+    <canvas id="graph-bg" class="graph-bg" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <h1 class="paper-title">From Triples to Pages</h1>
+      <p class="subtitle">Comparing web interface generators for small and medium semantic research graphs — IRCDL 2027.</p>
+      <a class="repo-link" href="https://github.com/2blind-peer-review/triples-to-pages-comparison" target="_blank" rel="noopener">View the repository on GitHub ↗</a>
+    </div>
+  </section>
+
+  <section id="purpose" class="section">
+    <h2>Purpose</h2>
+    <p class="lede">
+      Many research projects produce knowledge graphs as part of their outputs, but keeping a SPARQL
+      endpoint online once funding ends is rarely sustainable. This project compares tools that turn
+      such graphs into browsable web interfaces, preferably static sites that can be published with
+      minimal infrastructure.
+    </p>
+    <p class="purpose-intro" id="purpose-intro"></p>
+    <div class="graph-cards" id="graph-cards" aria-live="polite"></div>
+
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-panel-inner">
+        <button class="detail-close" id="detail-close" type="button">Close</button>
+        <div id="detail-panel-content"></div>
+      </div>
+    </div>
+
+    <div class="comparison-table-wrap">
+      <table class="comparison-table" id="comparison-table"></table>
+    </div>
+  </section>
+
+  <section id="criteria" class="section alt">
+    <h2>Evaluation criteria</h2>
+    <div class="criteria-grid" id="criteria-grid"></div>
+
+    <div class="panel-backdrop" id="criteria-backdrop"></div>
+    <div class="detail-panel" id="criteria-panel">
+      <div class="detail-panel-inner">
+        <button class="detail-close" id="criteria-panel-close" type="button">Close</button>
+        <div id="criteria-panel-content"></div>
+      </div>
+    </div>
+
+    <p class="scale-note" id="scale-note"></p>
+  </section>
+
+  <section id="tools" class="section">
+    <h2>Tools</h2>
+    <div class="tool-pills" id="tool-pills"></div>
+    <div id="tool-blocks"></div>
+  </section>
+
+  <section id="results" class="section alt">
+    <h2>Results</h2>
+
+    <div class="results-charts">
+      <div class="chart-card chart-card-wide">
+        <h3>All tools, seven criteria</h3>
+        <canvas id="chart-overall-radar"></canvas>
+      </div>
+    </div>
+
+    <h3>Tools × criteria</h3>
+    <div class="heatmap-wrap">
+      <table class="heatmap" id="heatmap-table"></table>
+    </div>
+
+    <h3>Key takeaways</h3>
+    <ul class="key-points" id="key-points"></ul>
+
+    <h3>Which tool for which project</h3>
+    <div class="recommendations" id="recommendations"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Licensed under the terms in <a href="https://github.com/2blind-peer-review/triples-to-pages-comparison/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>. · <a href="https://github.com/2blind-peer-review/triples-to-pages-comparison" target="_blank" rel="noopener">Repository</a></p>
+</footer>
+
+<div class="lightbox hidden" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+</div>
+
+<script src="js/graph-bg.js"></script>
+<script src="js/vendor/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

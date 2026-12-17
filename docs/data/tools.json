@@ -1,0 +1,93 @@
+{
+  "scoreScale": { "min": 0, "max": 5, "note": "Each criterion is scored from 0 (not met) to 5 (fully met)." },
+
+  "graphs": [
+    { "id": "chad-kg", "name": "CHAD-KG", "triples": 58115, "entities": 15325, "classes": 21, "properties": 39, "vocabularies": 3 },
+    { "id": "oc-index", "name": "OpenCitations Index (subset)", "triples": 767412, "entities": 186804, "classes": 19, "properties": 18, "vocabularies": 10 }
+  ],
+
+  "tools": [
+    {
+      "id": "spuk",
+      "name": "SPUK",
+      "color": "#4aa3c7",
+      "description": "A static site generator that transforms an RDF knowledge graph into a browsable HTML website.",
+      "outputType": "Static site",
+      "repo": "https://github.com/sbrzt/spuk",
+      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
+      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "screenshots": [
+        { "src": "assets/img/placeholder/spuk-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — SPUK on CHAD-KG" },
+        { "src": "assets/img/placeholder/spuk-oc-index.svg", "graph": "oc-index", "caption": "TBD — SPUK on the OpenCitations Index subset" }
+      ]
+    },
+    {
+      "id": "jekyll-rdf",
+      "name": "Jekyll RDF",
+      "color": "#c98a2e",
+      "description": "A Jekyll plugin that includes RDF data in a static site, or builds a complete site from an RDF graph.",
+      "outputType": "Static site",
+      "repo": "https://github.com/AKSW/jekyll-rdf",
+      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
+      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "screenshots": [
+        { "src": "assets/img/placeholder/jekyll-rdf-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — Jekyll RDF on CHAD-KG" },
+        { "src": "assets/img/placeholder/jekyll-rdf-oc-index.svg", "graph": "oc-index", "caption": "TBD — Jekyll RDF on the OpenCitations Index subset" }
+      ]
+    },
+    {
+      "id": "sampo-ui",
+      "name": "SAMPO-UI",
+      "color": "#7d4ac7",
+      "description": "A framework for building user interfaces for semantic portals, backed by a SPARQL endpoint.",
+      "outputType": "Dynamic, requires endpoint",
+      "repo": "https://github.com/SemanticComputing/sampo-ui",
+      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
+      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "screenshots": [
+        { "src": "assets/img/placeholder/sampo-ui-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — SAMPO-UI on CHAD-KG" },
+        { "src": "assets/img/placeholder/sampo-ui-oc-index.svg", "graph": "oc-index", "caption": "TBD — SAMPO-UI on the OpenCitations Index subset" }
+      ]
+    },
+    {
+      "id": "ld-r",
+      "name": "LD-R",
+      "color": "#3fae6a",
+      "description": "A framework for building reactive, reusable UI components for Linked Data applications.",
+      "outputType": "Dynamic, requires endpoint",
+      "repo": "https://github.com/ali1k/ld-r",
+      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
+      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "screenshots": [
+        { "src": "assets/img/placeholder/ld-r-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — LD-R on CHAD-KG" },
+        { "src": "assets/img/placeholder/ld-r-oc-index.svg", "graph": "oc-index", "caption": "TBD — LD-R on the OpenCitations Index subset" }
+      ]
+    },
+    {
+      "id": "melody",
+      "name": "MELODY",
+      "color": "#c74a86",
+      "description": "A dashboarding system for turning Linked Open Data query results into web-ready data stories.",
+      "outputType": "Data stories, queries endpoint",
+      "repo": "https://github.com/polifonia-project/dashboard",
+      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
+      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "screenshots": [
+        { "src": "assets/img/placeholder/melody-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — MELODY on CHAD-KG" },
+        { "src": "assets/img/placeholder/melody-oc-index.svg", "graph": "oc-index", "caption": "TBD — MELODY on the OpenCitations Index subset" }
+      ]
+    }
+  ],
+
+  "keyPoints": [
+    "TBD — key finding 1",
+    "TBD — key finding 2",
+    "TBD — key finding 3"
+  ],
+
+  "recommendations": [
+    { "profile": "TBD project profile 1", "recommendation": "TBD recommended tool and reason" },
+    { "profile": "TBD project profile 2", "recommendation": "TBD recommended tool and reason" },
+    { "profile": "TBD project profile 3", "recommendation": "TBD recommended tool and reason" }
+  ]
+}

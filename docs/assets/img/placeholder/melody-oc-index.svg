@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#e3f3ff"/>
+  <rect x="6" y="6" width="948" height="588" fill="none" stroke="#c74a86" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="480" y="270" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#c74a86" text-anchor="middle">Screenshot placeholder</text>
+  <text x="480" y="315" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1b4a5f" text-anchor="middle">MELODY &#215; OpenCitations Index (subset)</text>
+  <text x="480" y="350" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1b4a5f" text-anchor="middle">TBD</text>
+</svg>

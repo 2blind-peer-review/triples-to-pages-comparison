@@ -1,0 +1,61 @@
+{
+  "intro": "We test each tool on two graphs that differ mainly in structure and size: a richly modelled cultural heritage graph and a larger, structurally simple citation graph.",
+
+  "datasets": [
+    {
+      "id": "chad-kg",
+      "tagline": "Objects of the exhibition “The Other Renaissance: Ulisse Aldrovandi and the Wonders of the World”, and their digitisation process.",
+      "panel": {
+        "heading": "How CHAD-KG was built",
+        "paragraphs": [
+          "The Cultural Heritage Acquisition and Digitisation Knowledge Graph follows the CHAD-AP application profile, which reuses CIDOC CRM, LRMoo, CRMdig and Getty AAT terms. Following the IFLA Library Reference Model, each object is described at the levels of Work, Expression, Manifestation and Item, with its characteristics distributed across them. We used version 6 of the dataset as published on Zenodo, without changes."
+        ],
+        "references": [
+          { "label": "CHAD-KG dataset, version 6", "url": "https://zenodo.org/records/19898968" },
+          { "label": "CHAD-KG", "url": "https://doi.org/10.4018/IJSWIS.403910" },
+          { "label": "CHAD-AP", "url": "https://doi.org/10.1007/978-3-031-77847-6_11" },
+          { "label": "IFLA LRM", "url": "https://doi.org/10.1400/256779" }
+        ]
+      }
+    },
+    {
+      "id": "oc-index",
+      "tagline": "8,670 citations and the bibliographic metadata of the works involved, extracted from OpenCitations.",
+      "panel": {
+        "heading": "How the OpenCitations Index subset was built",
+        "steps": [
+          {
+            "title": "Source",
+            "text": "the OpenCitations Index, open citation data from Crossref, NIH-OCC, DataCite, OpenAIRE and JaLC, modelled with the OpenCitations Ontology (OCO) and the SPAR Ontologies. Each citation is a cito:Citation linking a citing and a cited fabio:Expression."
+          },
+          {
+            "title": "Selection",
+            "text": "the Index endpoint does not expose citation creation dates, so we used the publication date of citing works from OpenCitations Meta. We took the works published on 15 January 2024 (full dates only), ordered by OMID, with their outgoing citations and the Meta metadata of citing and cited works. Extracted through the public SPARQL endpoints on 16 December 2026."
+          },
+          {
+            "title": "Reduction",
+            "text": "the result (152,109 citations, about 11.6 million triples, 2.9 million entities) exceeded the scale of the study, so it was cut to the first citing works reaching 8,500 citations, each keeping its full reference list."
+          },
+          {
+            "title": "Final graph",
+            "text": "8,670 citations from 273 citing works to 8,921 resources; 767,412 triples (26,010 Index, 741,402 Meta); 95.4 MB in N-Triples; provenance excluded. About an order of magnitude larger than CHAD-KG."
+          }
+        ],
+        "note": "The test graph is not yet available online. It will be published after the double-blind review; in the meantime, it can be recreated with the scripts and steps in this repository.",
+        "references": [
+          { "label": "OpenCitations Index", "url": "https://doi.org/10.1007/s11192-024-05160-7" },
+          { "label": "OpenCitations Meta", "url": "https://doi.org/10.1162/qss_a_00292" },
+          { "label": "OpenCitations Data Model", "url": "https://doi.org/10.1007/978-3-030-62466-8_28" },
+          { "label": "SPAR Ontologies", "url": "https://doi.org/10.1007/978-3-030-00668-6_8" },
+          { "label": "OpenCitations Ontology", "url": "https://w3id.org/oc/ontology" },
+          { "label": "Index SPARQL endpoint", "url": "https://sparql.opencitations.net/index" },
+          { "label": "Meta SPARQL endpoint", "url": "https://sparql.opencitations.net/meta" }
+        ],
+        "reproduce": {
+          "label": "Reproduce the extraction",
+          "url": "https://github.com/2blind-peer-review/triples-to-pages-comparison/tree/main/scripts"
+        }
+      }
+    }
+  ]
+}
