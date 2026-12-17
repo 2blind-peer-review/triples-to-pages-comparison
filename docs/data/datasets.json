@@ -10,6 +10,7 @@
         "paragraphs": [
           "The Cultural Heritage Acquisition and Digitisation Knowledge Graph follows the CHAD-AP application profile, which reuses CIDOC CRM, LRMoo, CRMdig and Getty AAT terms. Following the IFLA Library Reference Model, each object is described at the levels of Work, Expression, Manifestation and Item, with its characteristics distributed across them. We used version 6 of the dataset as published on Zenodo, without changes."
         ],
+        "note": "For testing with the tools that require a live SPARQL endpoint, this graph was also loaded locally into Apache Jena Fuseki to recreate one; see scripts/ for details.",
         "references": [
           { "label": "CHAD-KG dataset, version 6", "url": "https://zenodo.org/records/19898968" },
           { "label": "CHAD-KG", "url": "https://doi.org/10.4018/IJSWIS.403910" },
@@ -38,10 +39,10 @@
           },
           {
             "title": "Final graph",
-            "text": "8,670 citations from 273 citing works to 8,921 resources; 767,412 triples (26,010 Index, 741,402 Meta); 95.4 MB in N-Triples; provenance excluded. About an order of magnitude larger than CHAD-KG."
+            "text": "8,670 citations from 273 citing works to 8,921 resources; 767,412 triples (26,010 Index, 741,402 Meta); 95.4 MB in N-Triples; provenance excluded. About an order of magnitude larger than CHAD-KG. Index and Meta triples are merged into a single N-Triples file used for all tests."
           }
         ],
-        "note": "The test graph is not yet available online. It will be published after the double-blind review; in the meantime, it can be recreated with the scripts and steps in this repository.",
+        "note": "The test graph is not yet available online. It will be published after the double-blind review; in the meantime, it can be recreated with the scripts and steps in this repository. For testing with the tools that require a live SPARQL endpoint, it was also loaded locally into Apache Jena Fuseki to recreate one.",
         "references": [
           { "label": "OpenCitations Index", "url": "https://doi.org/10.1007/s11192-024-05160-7" },
           { "label": "OpenCitations Meta", "url": "https://doi.org/10.1162/qss_a_00292" },

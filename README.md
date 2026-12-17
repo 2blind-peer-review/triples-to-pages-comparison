@@ -4,6 +4,8 @@ Comparing web interface generators for small and medium research knowledge graph
 
 This repository contains the supporting materials for the paper *From Triples to Pages: Comparing Web Interface Generators for Small and Medium Semantic Research Graphs*, submitted to IRCDL 2027.
 
+**[View the project website →](https://2blind-peer-review.github.io/triples-to-pages-comparison/)**
+
 ## Purpose
 
 Many research projects produce knowledge graphs as part of their outputs, but keeping a SPARQL endpoint online once funding ends is rarely sustainable. This project compares tools that turn such graphs into browsable web interfaces, preferably static websites that can be published with minimal infrastructure. The focus is on small and medium-scale graphs, not on large triplestores.
@@ -28,6 +30,7 @@ The study builds on a previous literature review of tools for building portals a
 | Distinct subjects | 15,325 | 186,804 |
 | Classes | 21 | 19 |
 | Properties | 39 | 18 |
+| Vocabularies | 3 | 10 |
 
 - **CHAD-KG**: the knowledge graph of the Ulisse Aldrovandi exhibition *The Other Renaissance*, modelled with CIDOC-CRM, CRMdig and LRMoo [reference withheld for double-blind review].
 - **OpenCitations Index subset**: 8,670 citations and the OpenCitations Meta descriptions of the resources involved. It is structurally simpler than CHAD-KG and about an order of magnitude larger.
@@ -38,25 +41,35 @@ The subset is not stored in this repository: it can be regenerated from the publ
 
 ## Evaluation criteria
 
-Each tool is evaluated on both graphs against seven criteria:
+Each tool is evaluated on both graphs against seven criteria, each scored 0–5:
 
-1. Whether the graph must be kept online (live SPARQL endpoint vs static files)
+1. Endpoint independence: can the site be published and used without a live SPARQL endpoint?
 2. Graph visualisation and other views (faceted search, maps, timelines, tables)
 3. Linked Data compliance (dereferenceable URIs, content negotiation, RDF serialisations)
 4. Extensibility and the effort needed to add a view
-5. Versatility across the two graphs
-6. Maintenance, documentation and ease of use for experts
+5. Versatility: how the tool handles graphs of different size and data-model complexity
+6. Maintenance and documentation
 7. Accessibility for users without web development skills
+
+The full 0–5 rubric for each criterion is published on the [project website](#project-website) (`docs/data/criteria.json`), not duplicated here.
+
+## Project website
+
+A single-page static site presenting the paper, the test graphs, the evaluation criteria and the tool-by-tool comparison is published via GitHub Pages from [`docs/`](docs/). Once Pages is enabled for this repository (Settings → Pages → branch `main`, folder `/docs`), it is served at `https://2blind-peer-review.github.io/triples-to-pages-comparison/`.
+
+The page is data-driven: scores, observations and screenshots live in `docs/data/tools.json`, the seven criteria and their 0–5 rubrics in `docs/data/criteria.json`, and the test-graph build notes in `docs/data/datasets.json`, kept separate from the HTML/CSS/JS. As of now, all seven rubrics are filled in; per-tool scores, observations and screenshots are still placeholders (`TBD`) to be completed before submission. The site contains no author names, affiliations or links to Zenodo, to preserve double-blind review.
+
+To preview it locally: `cd docs && python3 -m http.server 8000`, then open `http://localhost:8000` (opening `index.html` directly via `file://` will not work, since the page fetches the JSON data files).
 
 ## Repository structure
 
 ```
 scripts/      Scripts to extract and reduce the OpenCitations Index subset
+docs/         Project website (GitHub Pages): paper summary, evaluation criteria, tool comparison
 [configs/]    [Configuration files used for each tool]
-[docs/]       [Comparison page with screenshots of the generated sites]
 ```
 
-The generated sites are currently run locally. The comparison page shows screenshots of each tool's output on both graphs.
+The generated sites (one per tool, per test graph) are built and run locally under `docs/sites/<tool>/` (`spuk/`, `jekyll-rdf/`, `sampo-ui/`, `ld-r/`, `melody/`), which is excluded from version control and never published by GitHub Pages; their screenshots and scores are added to `docs/data/tools.json` as the evaluation proceeds.
 
 ## Licence
 

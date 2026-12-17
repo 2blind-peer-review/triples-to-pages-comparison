@@ -108,6 +108,17 @@ resources of those citations (identifiers, roles, agents, venues), with
 all their triples. Prints the statistics of the reduced files,
 including the number of distinct entities.
 
+### 6. Merge into a single graph
+
+```
+cat oc_index_8k.nt oc_meta_8k.nt > oc_subset_8k.nt
+wc -l oc_subset_8k.nt   # expected: 767412
+```
+
+N-Triples is line-based, so the two reduced files are concatenated as-is,
+with no conversion; the result, `oc_subset_8k.nt`, is the graph used in
+all tests.
+
 ## Results
 
 ### Full graph (steps 1–4)
@@ -117,14 +128,48 @@ including the number of distinct entities.
 - ~2.85 million entities
 - last citing resource included: `https://w3id.org/oc/meta/br/06310360341`
 
-### Reduced graph (step 5, used in the tests)
+### Reduced graph (steps 5–6, used in the tests)
 
 - 8,670 citations from 273 citing resources
 - 8,921 bibliographic resources
-- 767,412 triples (26,010 from the Index + 741,402 from Meta), 95.4 MB
-  as N-Triples
+- 767,412 triples (26,010 from the Index + 741,402 from Meta), merged into
+  a single 95.4 MB N-Triples file: `oc_subset_8k.nt`
 - 186,804 entities
 - 19 classes, 18 properties, 10 vocabularies (`rdf` excluded)
+
+## Serving the graphs locally with Fuseki
+
+Some of the compared tools (SAMPO-UI, LD-R, MELODY) query a live SPARQL
+endpoint rather than reading RDF files directly. To test them, both
+`oc_subset_8k.nt` and the CHAD-KG file are served locally with
+[Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/)
+(`brew install fuseki`, requires a Java runtime).
+
+`--file=FILE` loads the given file into a non-persistent, in-memory
+dataset: nothing is written to disk, and the data must be reloaded by
+restarting the server. Run each dataset on its own port:
+
+```
+fuseki-server --file=oc_subset_8k.nt --port=3031 /oc-index
+fuseki-server --file=<path-to-chad-kg>.ttl --port=3030 /chad-kg
+```
+
+The SPARQL endpoints are then at `http://localhost:3031/oc-index/sparql`
+and `http://localhost:3030/chad-kg/sparql`. To check that a graph loaded
+correctly, compare its triple count against the figures above or in
+`docs/data/tools.json`:
+
+```
+curl -H "Accept: application/sparql-results+json" \
+  --data-urlencode "query=SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }" \
+  http://localhost:3031/oc-index/sparql
+```
+
+If Fuseki reports a dataset left over from an earlier run (an
+`DataAccessPointRegistry` warning on startup, or an unexpected extra
+path in the log), it is picking up a stale assembler configuration from
+a previous session, stored under `$(brew --prefix)/var/fuseki/configuration/`;
+remove the file for the old dataset there to start clean.
 
 ## Data
 
