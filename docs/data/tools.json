@@ -1,11 +1,29 @@
 {
-  "scoreScale": { "min": 0, "max": 5, "note": "Each criterion is scored from 0 (not met) to 5 (fully met)." },
-
+  "scoreScale": {
+    "min": 0,
+    "max": 5,
+    "note": "Each criterion is scored from 0 (not met) to 5 (fully met). Each tool is scored on the configuration actually built for this study, kept minimal and comparable in effort across tools, not on the most the tool could do; capabilities that exist but were not built are reported in the observations, not scored."
+  },
   "graphs": [
-    { "id": "chad-kg", "name": "CHAD-KG", "triples": 58115, "entities": 15325, "classes": 21, "properties": 39, "vocabularies": 3 },
-    { "id": "oc-index", "name": "OpenCitations Index (subset)", "triples": 767412, "entities": 186804, "classes": 19, "properties": 18, "vocabularies": 10 }
+    {
+      "id": "chad-kg",
+      "name": "CHAD-KG",
+      "triples": 58115,
+      "entities": 15325,
+      "classes": 21,
+      "properties": 39,
+      "vocabularies": 3
+    },
+    {
+      "id": "oc-index",
+      "name": "OpenCitations Index (subset)",
+      "triples": 767412,
+      "entities": 186804,
+      "classes": 19,
+      "properties": 18,
+      "vocabularies": 10
+    }
   ],
-
   "tools": [
     {
       "id": "spuk",
@@ -14,11 +32,68 @@
       "description": "A static site generator that transforms an RDF knowledge graph into a browsable HTML website.",
       "outputType": "Static site",
       "repo": "https://github.com/sbrzt/spuk",
-      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
-      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "scores": {
+        "online": 4,
+        "views": {
+          "CHAD-KG": 3,
+          "OC-Index": 1
+        },
+        "ld": 5,
+        "extensibility": 3,
+        "versatility": 4,
+        "maintenance": 3,
+        "accessibility": 3
+      },
+      "observations": {
+        "online": "Both sites were built from local RDF files (.ttl/.nt) and served with a plain static file server; no endpoint at build or run time. The alternative build-time SPARQL source was not tested, so there is no verified live-data mode (not level 5).",
+        "views": {
+          "CHAD-KG": "Counted: overview statistics, the entity index (labelled cards, class filter, text search) and the in-browser query page. Not counted: entity pages, whose title is always the raw URI even where a label exists, and whose linked values are raw URIs. Several view types, interactive → 3.",
+          "OC-Index": "Counted: overview statistics only. Not counted: the index and entity pages show only raw URIs, and the query page is disabled because the dump exceeds max_file_mb. One static view → 1. Partly a data effect: 6% of OC entities have a display name vs 21% for CHAD."
+        },
+        "ld": "[borderline, resolved upward] Each entity page offers Turtle, N-Triples, JSON-LD and RDF/XML downloads. The resolver.py content-negotiation logic was run directly against the real CHAD-KG build and correctly returned the HTML page or one of four RDF serialisations from the same URI — meeting level 5. Not fully end-to-end: the HTTP-level 303 redirect was not tested live, RDF files are per shard, and production needs the generated w3id.htaccess deployed on w3id.org.",
+        "extensibility": "New views need editing Jinja templates directly; the config file is well commented and covered both graphs without gotchas. No extension guidelines — the in-site documentation pages are placeholders. No third-party reuse beyond CHAD-KG.",
+        "versatility": "Both graphs built with two config changes only (27s vs 5min17s build; both sites load in under 1s), full statement-table granularity kept. Limit on the larger graph: 75,186 shards / 375,986 files / 3.3GB, over three times GitHub Pages' size guidance, losing the in-browser query page. Scored as a middle value since the scale does not cover output/hosting size. Confirmation bias to flag: SPUK's default config and demo data target CHAD-KG.",
+        "maintenance": "MIT licence; active (last commit 2026-12-14); citable via Zenodo DOI and an arXiv preprint, though versioning is inconsistent (pyproject 1.0.0 vs Zenodo v0.1.0) and the README still calls the sharding a 'prototype'. In-site documentation pages are placeholders.",
+        "accessibility": {
+          "Time to first site": "No code: copy a config, uv sync (~2s), uv run main.py, serve the folder — a standard laptop (M1, 8GB), zero undocumented gotchas.",
+          "Claims vs. observed": "Not level 4: no beginner guide, since the in-site documentation pages are placeholders. The 3.3GB OC output does not affect this level, which doesn't require free hosting (only level 5 does)."
+        }
+      },
       "screenshots": [
-        { "src": "assets/img/placeholder/spuk-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — SPUK on CHAD-KG" },
-        { "src": "assets/img/placeholder/spuk-oc-index.svg", "graph": "oc-index", "caption": "TBD — SPUK on the OpenCitations Index subset" }
+        {
+          "src": "sites/spuk/screenshots/chad-kg-overview.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG overview — counted static view with real stats"
+        },
+        {
+          "src": "sites/spuk/screenshots/chad-kg-entity.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG entity page — title and linked values are raw URIs, not counted"
+        },
+        {
+          "src": "sites/spuk/screenshots/oc-index-overview.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations overview — the only counted view on this graph"
+        },
+        {
+          "src": "sites/spuk/screenshots/oc-index-entity.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations entity page — raw URIs despite dct:title in the data"
+        }
+      ],
+      "summary": {
+        "strengths": "Fully static output with no endpoint dependency, working content negotiation down to RDF serialisations per entity, and a minimal, fast build.",
+        "weaknesses": "Views barely work beyond overview stats on the larger graph, in-site documentation pages are placeholders, and the OpenCitations build is far too large for free static hosting.",
+        "recommendedFor": "Small, well-labelled graphs that need a fully static, dereferenceable Linked Data site with no server to maintain."
+      },
+      "deepDive": [
+        "1. Endpoint independence — 4. Both sites were built entirely from local RDF files (Turtle and N-Triples) and served with a plain static file server, with no endpoint involved at build time or at run time. The tool also supports a SPARQL source for the build step, but we did not test it, so we cannot confirm a working live-data mode; this is why the score stops at 4 rather than 5.",
+        "2. Views — CHAD-KG 3, OpenCitations 1. SPUK provides four view types: overview statistics, an entity index with a class filter and text search, entity pages with subject and object tables plus a force-directed graph, and an in-browser SPARQL query page. On CHAD-KG, three of these count: the overview, the index (whose cards carry real labels such as 'Accademia Carrara') and the query page. The entity pages do not count, because their title is always the raw URI, even when a label exists in the data, and their linked values are shown as raw URIs as well. This gives several interactive view types, for a score of 3. On the OpenCitations subset, only the overview counts: the index and entity pages show nothing but raw URIs (cited and citing works appear as meta/br/... identifiers, although the underlying data does carry a title), and the query page is disabled because the dump exceeds the configured file-size limit. With a single static view, the score is 1. Part of this gap is a property of the data rather than the tool: only 6% of OpenCitations entities have a usable display name, against 21% for CHAD-KG.",
+        "3. Linked Data compliance — 5, a borderline case resolved upward. Every entity page offers a 'Data formats' box with downloads in Turtle, N-Triples, JSON-LD and RDF/XML. We also tested the content-negotiation logic directly, by calling the resolve() function that resolver.py invokes on every request, against the real CHAD-KG build: it returns the HTML page when no Accept header is given, and the correct RDF file for each of the four supported media types. This satisfies level 5, since entity URIs resolve to a page and content negotiation yields several RDF serialisations from the same URI. We score it a 5 rather than a 4 because none of the remaining open questions actually contradicts this: we did not test the HTTP-level 303 redirect end to end, since the server could not stay running on this machine; the RDF files are generated per shard, so on CHAD-KG one entity's file also describes its shard-mates; and a production deployment would still need the generated w3id.htaccess file installed on w3id.org.",
+        "4. Extensibility — 3. Data modelling is configured through a handful of settings (label_path, controlled-vocabulary properties), but adding a new view means editing the Jinja templates directly. SPUK offers no extension guidelines: its in-site documentation pages are placeholders, one a one-line stub and the other a generic Markdown-formatting sample. We found no third-party reuse beyond CHAD-KG, the tool's own demonstration graph. We score this a 3 rather than a 2 because the configuration file itself is well commented and worked on both graphs without surprises.",
+        "5. Versatility — 4. Both graphs were built by changing only two configuration values, with build times of 27 seconds for CHAD-KG and 5 minutes 17 seconds for OpenCitations, and both sites load in under a second. Full granularity is preserved: statement tables are complete, and RDF is generated per shard. The one real limit appears on the larger graph: the output comes to 75,186 shards and 375,986 files, 3.3GB in total, more than three times GitHub's own guidance of roughly 1GB for a Pages site. This loses the in-browser query page and means the site cannot be published as built on the free hosting the static model assumes. Performance and granularity alone would justify a 5, and the publishing-size problem alone would justify a 3; since the rubric does not account for output size, we settle on 4. It is also worth flagging a possible confirmation bias here: SPUK's default configuration and bundled demo data both target CHAD-KG, which makes the OpenCitations build the fairer test case.",
+        "6. Maintenance & documentation — 3. The project is released under the MIT licence, with its last commit on 2026-12-14, and is citable through a Zenodo DOI (v0.1.0) and an arXiv preprint. Versioning is inconsistent, however: pyproject.toml reports 1.0.0 while Zenodo reports v0.1.0, and the README still describes the sharding mechanism as a prototype. The upstream README documents configuration and size limits, but the in-site documentation pages remain placeholders. We did not check the issue tracker or any contribution guidelines.",
+        "7. Accessibility — 3. Setting up SPUK requires no code and no further technical dependencies: copy a configuration file, run uv sync (about two seconds), run uv run main.py, and serve the resulting folder. We tested this on a standard laptop (M1, 8GB RAM) without encountering a single undocumented obstacle. The score stops at 3 rather than 4 because there is no beginner guide: again, the in-site documentation pages are placeholders. The 3.3GB OpenCitations output does not affect this score, since level 3 does not require free hosting; that requirement only applies at level 5."
       ]
     },
     {
@@ -28,11 +103,58 @@
       "description": "A Jekyll plugin that includes RDF data in a static site, or builds a complete site from an RDF graph.",
       "outputType": "Static site",
       "repo": "https://github.com/AKSW/jekyll-rdf",
-      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
-      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "scores": {
+        "online": 4,
+        "views": {
+          "CHAD-KG": 2,
+          "OC-Index": 0
+        },
+        "ld": 2,
+        "extensibility": 3,
+        "versatility": 1,
+        "maintenance": 3,
+        "accessibility": 1
+      },
+      "observations": {
+        "online": "Reads a local RDF file into Jekyll and renders static HTML — no SPARQL endpoint, no server. A remote-endpoint source exists in the tool but is undocumented and build-time only, and was not exercised.",
+        "views": {
+          "CHAD-KG": "Counted: entity pages (title resolved through a two-hop CIDOC path, e.g. 'Accademia Carrara', complete statement tables) and an overview (triple/subject/class counts) — both static, written from scratch since the tool ships no default views. Two static view types → 2.",
+          "OC-Index": "No output was produced on this graph (see versatility) → 0."
+        },
+        "ld": "One stable page per resource under the configured base IRI. No per-entity RDF serialisation or content negotiation is offered by the tool, and none was evaluated in the build. A Liquid template emitting Turtle per resource might be possible in principle but was not tried.",
+        "extensibility": "Extension is through Liquid templates mapped to classes and instances, documented in the README with code samples; the test site was written using those samples. Concrete reuse is reported in the tool's own ICWE 2019 paper. Every view needs code (HTML + Liquid); no configuration-only view and no starter site ships with the tool.",
+        "versatility": "CHAD-KG completed in 40 minutes (15,325 pages, 63MB). On OpenCitations, a render restricted to 1,000 entities had not finished after 39 minutes; extrapolating gives a lower bound of at least 121 hours for the full 186,804 entities. The failure trace shows a full SPARQL query re-parsed on every lookup over an in-memory, unindexed graph, so cost grows with total graph size — an architectural limit, not a hardware one. Works on one graph type only.",
+        "maintenance": "MIT licence; peer-reviewed paper (ICWE 2019, DOI); tagged releases with a changelog. Last stable release 2024-06-12, last commit 2025-06-30 — more than 12 months ago, so not 'active', though within two years. The README itself states development has moved on to successor tools and is partly outdated.",
+        "accessibility": {
+          "Time to first site": "Requires writing HTML/Liquid templates (real code), plus a working Ruby toolchain — the system Ruby was unusable and a gem conflict needed a pinned Gemfile and Bundler to resolve.",
+          "Claims vs. observed": "GitHub Pages' built-in Jekyll does not allow arbitrary plugins, so free hosting would need a separate CI build; this was not tested."
+        }
+      },
       "screenshots": [
-        { "src": "assets/img/placeholder/jekyll-rdf-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — Jekyll RDF on CHAD-KG" },
-        { "src": "assets/img/placeholder/jekyll-rdf-oc-index.svg", "graph": "oc-index", "caption": "TBD — Jekyll RDF on the OpenCitations Index subset" }
+        {
+          "src": "sites/jekyll-rdf/screenshots/chad-kg-overview.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG overview — triple, subject and class counts"
+        },
+        {
+          "src": "sites/jekyll-rdf/screenshots/chad-kg-entity.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG entity page — title resolved via a two-hop label path"
+        }
+      ],
+      "summary": {
+        "strengths": "A documented, code-based template mechanism with a real paper and real third-party reuse; produces a genuinely static, dependency-free site on a small graph.",
+        "weaknesses": "Could not finish building the larger graph at all within a feasible time, ships no default views, and needs a working Ruby/Bundler toolchain plus hand-written templates to produce anything.",
+        "recommendedFor": "Small, fixed graphs where a developer is available to write templates and graph growth is not expected."
+      },
+      "deepDive": [
+        "1. Endpoint independence — 4. Jekyll RDF reads a local RDF file and renders a static HTML site, with no SPARQL endpoint and no server involved. The tool also supports reading from a remote endpoint, but this path is undocumented, build-time only, and was not tested here. This assessment describes the tool's architecture; on the OpenCitations subset, no site was ever produced (see criterion 5).",
+        "2. Views — CHAD-KG 2, OpenCitations 0. On CHAD-KG, two view types count: entity pages, whose title is resolved through a two-hop CIDOC path (for example, 'Accademia Carrara', with complete statement tables), and an overview reporting triple, subject and class counts. Both are static, and all class names, property names and linked values appear as full IRIs. These templates were written from scratch, since Jekyll RDF ships no default views. On the OpenCitations subset, the build never completed, so no view counts at all.",
+        "3. Linked Data compliance — 2, under the revised scale. Each resource gets one stable page under the configured base IRI, but Jekyll RDF offers no per-entity RDF serialisation and no content negotiation, and we did not attempt to add either in this build. A Liquid template that emitted Turtle per resource might be possible in principle, but we did not try it.",
+        "4. Extensibility — 3. New views are added through Liquid templates mapped to classes and instances; this is documented in the README with code samples, and our own templates were written directly from those samples. The tool's ICWE 2019 paper reports concrete third-party reuse, including the Open Hebrew Inventory and the SDA Work Group. Every view still requires writing code (HTML and Liquid): there is no configuration-only path, and no starter site ships with the tool.",
+        "5. Versatility — 1. CHAD-KG built completely in 40 minutes, producing 15,325 pages and 63MB of output. On the OpenCitations subset, a render restricted to 1,000 entities had still not finished after 39 minutes; extrapolating this rate to the full 186,804 entities gives a lower bound of at least 121 hours, while memory use never rose above about 680MB. The stack trace captured when we stopped the process shows a full SPARQL query being re-parsed on every call to statements-as-subject or statements-as-object, over an in-memory graph with no index, so the cost scales with the size of the whole graph rather than with the number of pages rendered. This is an architectural limit, not a hardware one, and it means the tool only works well on one of our two graph types.",
+        "6. Maintenance & documentation — 3. The project carries the MIT licence and is backed by a peer-reviewed paper (ICWE 2019, with a DOI), with tagged releases and a changelog. The last stable release was on 2024-06-12 and the last commit on 2025-06-30: more than twelve months ago, so not active by our definition, though still within two years. The README itself states that development has moved on to successor tools, and parts of it are accordingly outdated.",
+        "7. Accessibility — 1. Using Jekyll RDF means writing HTML and Liquid templates, which is to say writing code, on top of a working Ruby toolchain. The system Ruby installation on our test machine was unusable, and a conflicting logger gem could only be resolved with a pinned Gemfile and Bundler. GitHub Pages' built-in Jekyll support does not allow arbitrary plugins, so free hosting would require a separate CI build, which we did not test."
       ]
     },
     {
@@ -42,11 +164,88 @@
       "description": "A framework for building user interfaces for semantic portals, backed by a SPARQL endpoint.",
       "outputType": "Dynamic, requires endpoint",
       "repo": "https://github.com/SemanticComputing/sampo-ui",
-      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
-      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "scores": {
+        "online": 1,
+        "views": {
+          "CHAD-KG": 3,
+          "OC-Index": 5
+        },
+        "ld": 2,
+        "extensibility": 4,
+        "versatility": 4,
+        "maintenance": 3,
+        "accessibility": 1
+      },
+      "observations": {
+        "online": "[I] An endpoint is required at run time (Fuseki reached via host.docker.internal); behaviour with the endpoint down was not directly tested. Indirect evidence points to 0–1: a failed config fetch was caught and swallowed, leaving the UI permanently stuck on the loading spinner, and the OpenCitations client showed a blank page with no console error while querying the wrong backend. Proposed 1, pending a direct test with the endpoint stopped.",
+        "views": {
+          "CHAD-KG": "Counted: faceted search with a paged result table (one text facet; labels and titles) and the instance page. Several view types, one interactive → 3. Caveats: missing values render as '-', some labels are bare identifiers, and one instance header differed slightly from its own Label row.",
+          "OC-Index": "[borderline, resolved upward] Counted: the same facets/table and instance page, plus a new 'Publications by year' bar chart placed next to the table. Filtering the title facet to 'protein' redraws both the table (285 works) and the chart — a real case of a selection in one view updating the others, with a view chosen to fit the data. Resolved upward to 5 because the coordination was demonstrated on real data, not just claimed; a stricter reading would give 4, since coordination runs one way only and there is a single facet. CHAD-KG got no comparable chart: no dimension in that graph fit as well as publication year does here."
+        },
+        "ld": "Stable instance-page URLs (/items/page/<encoded URI>). RDF only exists at graph level, through the SPARQL endpoint; no per-entity serialisation or content negotiation.",
+        "extensibility": "Views are added by configuration (JSON perspectives, resultClasses, facets) plus SPARQL fragments in .js files; anything beyond that uses custom React components. Confirmed directly: the publications-by-year chart was added entirely by configuration, without patching SAMPO-UI's own code. Several third-party portals exist in the Sampo series. Not 5: v4 guidance is thin — the chart needed three more undocumented settings on top of three more needed just for the base perspectives, all found only by reading the client/server source.",
+        "versatility": "Both graphs were handled, including CHAD's two-hop labels and multi-segment URIs; the OpenCitations perspective loads in a few seconds over 25,990 works. Moving between graphs needs a new perspective, new queries and a new class choice — every guessed facetClass was initially wrong — though the second perspective took a fraction of the time of the first.",
+        "maintenance": "MIT licence; peer-reviewed paper (Semantic Web journal, 2022, describing v3); tags and a changelog; actively developed. v4's own documentation is scarce — AGENTS.md is the most complete reference found. Six undocumented configuration gotchas were needed in this build, plus one first-party bug (a hardcoded API_URL) and a latent bug in the bundled chart helper that sums counts as strings unless a non-default mapper is set.",
+        "accessibility": {
+          "Time to first site": "Making links and facets work required reading the client and server source (Filters.js, helpers.js); every data block is a SPARQL fragment inside a JavaScript file; the stack also needs Docker. Running two portals at once on 8GB RAM caused fetch failures.",
+          "Claims vs. observed": "The endpoint dependency itself does not count against this level (it is scored under criterion 1 only)."
+        }
+      },
       "screenshots": [
-        { "src": "assets/img/placeholder/sampo-ui-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — SAMPO-UI on CHAD-KG" },
-        { "src": "assets/img/placeholder/sampo-ui-oc-index.svg", "graph": "oc-index", "caption": "TBD — SAMPO-UI on the OpenCitations Index subset" }
+        {
+          "src": "sites/sampo-ui/screenshots/chad-kg-home.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG portal home"
+        },
+        {
+          "src": "sites/sampo-ui/screenshots/chad-kg-facets.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG faceted search — one text facet, paged table"
+        },
+        {
+          "src": "sites/sampo-ui/screenshots/chad-kg-instance.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG instance page"
+        },
+        {
+          "src": "sites/sampo-ui/screenshots/oc-index-home.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations portal home"
+        },
+        {
+          "src": "sites/sampo-ui/screenshots/oc-index-facets.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations faceted search"
+        },
+        {
+          "src": "sites/sampo-ui/screenshots/oc-index-instance.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations instance page"
+        },
+        {
+          "src": "sites/sampo-ui/screenshots/oc-index-chart-byyear.png",
+          "graph": "oc-index",
+          "caption": "Publications-by-year chart, unfiltered (25,990 works)"
+        },
+        {
+          "src": "sites/sampo-ui/screenshots/oc-index-chart-byyear-filtered.png",
+          "graph": "oc-index",
+          "caption": "Same chart, coordinated with the title facet filtered to 'protein' (285 works)"
+        }
+      ],
+      "summary": {
+        "strengths": "Configuration-only extensibility proven in practice (a coordinated chart view was added with no code), and real third-party reuse in the Sampo portal family.",
+        "weaknesses": "Hard dependency on a live SPARQL endpoint with weak failure handling, and getting facets, labels and charts working correctly required reading the application's own source code repeatedly.",
+        "recommendedFor": "Research groups that can run and maintain a SPARQL endpoint long-term and want rich, coordinated faceted/chart exploration built mostly through configuration."
+      },
+      "deepDive": [
+        "1. Endpoint independence — 1, inferred. SAMPO-UI requires a live endpoint at run time, reached through Fuseki via host.docker.internal. We did not test its behaviour with the endpoint stopped directly, but we did observe two related failures elsewhere in this build: a failed configuration fetch was caught and silently swallowed, leaving the interface stuck on its loading spinner, and the OpenCitations client rendered a blank page with no console error while querying the wrong backend. Both point toward a score of 0 or 1; we assign 1, pending a direct test.",
+        "2. Views — CHAD-KG 3, OpenCitations 5, a borderline case. On both graphs, two view types count: a faceted search with a paged result table, driven by one text facet over labels and titles, and the instance page; the perspective picker itself is navigation rather than a view. On CHAD-KG this gives several interactive view types, for a score of 3, with some rough edges: missing values appear as a dash, some labels are bare identifiers, and one instance header did not quite match its own label field. On OpenCitations, we added a 'Publications by year' bar chart next to the result table, built on prism:publicationDate. Filtering the title facet to 'protein' redraws both the table, down to 285 works, and the chart, whose y-axis drops from roughly 800 to 22, with the active filter shown. This is exactly level 5's requirement that a selection in one view updates the others, using a view chosen to fit the data. We treat the case as borderline rather than a clean 5, since the coordination only runs one way, from facet to table and chart rather than the reverse, there is only one facet, and the chart groups years before 2002 into an 'Other' bucket; a stricter reading would give 4. We score it 5 because the coordination was demonstrated on real data, not merely claimed. CHAD-KG received no comparable chart, since no dimension in that graph fit the format as naturally as publication year does here.",
+        "3. Linked Data compliance — 2. Instance pages have stable URLs of the form /items/page/<encoded URI>. RDF is only available at the level of the whole graph, through the SPARQL endpoint; there is no per-entity serialisation and no content negotiation.",
+        "4. Extensibility — 4. New views are added through configuration: JSON perspective files, result-class definitions, facets, and SPARQL fragments kept in separate .js files; anything beyond that needs a custom React component. We confirmed this directly by adding the publications-by-year chart entirely through configuration, without touching SAMPO-UI's own code, and the Sampo family already includes several third-party portals built this way. The score stops at 4 rather than 5 because the v4 documentation is thin: getting the chart to work correctly required three further settings that are documented nowhere, on top of three more needed just for the base perspectives, all of them found only by reading Mappers.js, Filters.js and helpers.js directly.",
+        "5. Versatility — 4. Both graphs were handled correctly, including CHAD-KG's two-hop labels (via textQueryPredicate and textQueryProperty) and its multi-segment URIs (via localIDAsURI); the OpenCitations perspective, covering 25,990 works, loads in a few seconds. Moving from one graph to the other required a new perspective, new queries and a new choice of facet class, and every facet class we guessed in advance turned out to be wrong, though building the second perspective took only a fraction of the time the first one took. Full granularity is reachable through configuration, but the minimal portals we built each expose only one class per graph.",
+        "6. Maintenance & documentation — 3. The project carries the MIT licence and is described in a peer-reviewed paper (Semantic Web, 2022, covering version 3), with tags, a changelog, and active development. Documentation for v4 is scarce, and AGENTS.md is the most complete reference available. We encountered six configuration gotchas that are undocumented anywhere, one first-party bug (API_URL hardcoded in client/package.json), and a latent bug in the bundled chart helper, which sums counts as strings unless a non-default mapper is set. We did not check the issue tracker.",
+        "7. Accessibility — 1. Getting links, facets and labels to work required reading the client and server source directly, in particular Filters.js and helpers.js, and every data query is a SPARQL fragment embedded in a JavaScript file; the stack also requires Docker. Running two portals at once on an 8GB machine produced intermittent fetch failures. The endpoint dependency itself is not counted again here, since it is already scored under criterion 1."
       ]
     },
     {
@@ -56,11 +255,78 @@
       "description": "A framework for building reactive, reusable UI components for Linked Data applications.",
       "outputType": "Dynamic, requires endpoint",
       "repo": "https://github.com/ali1k/ld-r",
-      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
-      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "scores": {
+        "online": 1,
+        "views": {
+          "CHAD-KG": 0,
+          "OC-Index": 3
+        },
+        "ld": 3,
+        "extensibility": 4,
+        "versatility": 3,
+        "maintenance": 2,
+        "accessibility": 2
+      },
+      "observations": {
+        "online": "[I] An endpoint is required at run time. Behaviour with the endpoint down was not directly tested; 1 is proposed by analogy with SAMPO-UI, pending a direct test.",
+        "views": {
+          "CHAD-KG": "Nothing counts. List items are identifier URIs or a bare '1', and on entity pages the title is the raw IRI and every linked resource displays as '1', because resourceLabelProperty only follows a single hop while CHAD's labels sit two hops away → 0.",
+          "OC-Index": "Counted: the list view (rows labelled by citation identifier, with filter and pagination) and the entity page (citations have no label in the data, so cited/citing works are shown by title). Several view types, interactive → 3."
+        },
+        "ld": "Stable entity URLs (/dataset/<n>/resource/<uri>). An undocumented /export/NTriples/<dataset>/<uri> route returns an N-Triples neighbourhood dump, reachable only via a hidden link; Accept-header content negotiation does not work. Tested on CHAD-KG only; OpenCitations not verified.",
+        "extensibility": "[I] Both portals were configured with no code, through four configs/*.js files with clear commented samples, with reactors and viewers chosen by configuration. Component-based code extension is documented on the tool's own website, but only the Quick Start was read, and no third-party reuse was verified — confirm after reading the fuller ld-r.org documentation.",
+        "versatility": "One running instance served both graphs with no restart; response times 0.11–1.0s on both. One clear limit: the complex CHAD-KG data model loses granularity (single-hop labels only), and CHAD is only reachable via routes found by reading the page HTML, since the /datasets listing itself only lists OpenCitations.",
+        "maintenance": "Apache 2.0 licence; peer-reviewed paper (SEMANTiCS 2017). Last tag 2020, last human commit 2022 — inactive. A fresh npm install reports 148 vulnerabilities (40 critical) and needs the old Node 16 runtime. Documentation on ld-r.org was not fully read; could rise to 3 ('complete but unmaintained') if that proves complete.",
+        "accessibility": {
+          "Time to first site": "No code: four declarative JavaScript configuration objects, adapted from commented samples.",
+          "Claims vs. observed": "Further technical requirements beyond configuration: Node 16 via nvm (the codebase does not run on a current Node), npm, a running application server, and manually resolving port conflicts. Documentation is developer-oriented throughout."
+        }
+      },
       "screenshots": [
-        { "src": "assets/img/placeholder/ld-r-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — LD-R on CHAD-KG" },
-        { "src": "assets/img/placeholder/ld-r-oc-index.svg", "graph": "oc-index", "caption": "TBD — LD-R on the OpenCitations Index subset" }
+        {
+          "src": "sites/ld-r/screenshots/home.png",
+          "graph": "general",
+          "caption": "LD-R's static, dataset-independent landing page"
+        },
+        {
+          "src": "sites/ld-r/screenshots/chad-kg-browse.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG list view — identifiers only, not counted"
+        },
+        {
+          "src": "sites/ld-r/screenshots/chad-kg-entity.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG entity page — raw IRI title, linked resources show as '1'"
+        },
+        {
+          "src": "sites/ld-r/screenshots/datasets-page.png",
+          "graph": "general",
+          "caption": "/datasets listing — only OpenCitations is listed; CHAD-KG reachable only via hidden routes"
+        },
+        {
+          "src": "sites/ld-r/screenshots/oc-index-browse.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations list view — labelled by citation identifier, counted"
+        },
+        {
+          "src": "sites/ld-r/screenshots/oc-index-entity.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations entity page — cited/citing works shown by title, counted"
+        }
+      ],
+      "summary": {
+        "strengths": "Fast, no-restart handling of two very different graphs from one running instance, plus a working (if undocumented) per-entity RDF export route.",
+        "weaknesses": "Stale dependencies with many known vulnerabilities, no recent maintenance, and single-hop label resolution that breaks views entirely on a graph with multi-hop labels.",
+        "recommendedFor": "Graphs whose entities have single-hop labels, where a quick faceted browse/preview interface matters more than long-term maintenance."
+      },
+      "deepDive": [
+        "1. Endpoint independence — 1, inferred. LD-R requires a live endpoint at run time. We did not test its behaviour with the endpoint stopped; we assign a score of 1 by analogy with SAMPO-UI, pending a direct test.",
+        "2. Views — CHAD-KG 0, OpenCitations 3. LD-R provides a list view with a facet panel, restricted here to the Type facet, with keyword filtering and pagination, and entity pages with an inline preview of linked resources. On CHAD-KG, nothing counts: list items appear as identifier URIs or as a bare '1', and on entity pages both the title and every linked resource reduce to raw identifiers, because resourceLabelProperty only follows a single relation while CHAD-KG's labels sit two relations away. On the OpenCitations subset, both views count: list rows are labelled by citation identifier, and entity pages work because citations have no label of their own in the data, so the page falls back to showing the cited and citing works by title. This gives several interactive view types, for a score of 3.",
+        "3. Linked Data compliance — 3. Entities have stable URLs of the form /dataset/<n>/resource/<uri>. An undocumented route, /export/NTriples/<dataset>/<uri>, returns an N-Triples dump of the entity's neighbourhood, reachable only through a hidden link on the page; content negotiation via the Accept header does not work. We tested this on CHAD-KG only; we did not verify it on OpenCitations.",
+        "4. Extensibility — 4, inferred. Both portals were configured without writing any code, through four JavaScript configuration files whose sample comments were clear enough to follow directly, with reactors and viewers chosen purely by configuration. LD-R's own site documents a further, component-based extension mechanism for code-level changes, but we only read its Quick Start section, and found no third-party reuse to confirm it in practice. This score should be revisited once the full ld-r.org documentation has been read.",
+        "5. Versatility — 3. A single running instance served both graphs without a restart, with response times between 0.11 and 1.0 seconds on either one. The one clear limit is a loss of granularity on the more complex model: labels only resolve one relation deep, and CHAD-KG is reachable only through routes found by inspecting the page's HTML, since the built-in /datasets listing shows OpenCitations alone.",
+        "6. Maintenance & documentation — 2. The project carries the Apache 2.0 licence and is described in a peer-reviewed paper (SEMANTiCS 2017). The last tagged release was in 2020 and the last human commit in 2022, so the project is inactive; a fresh npm install reports 148 known vulnerabilities, 40 of them critical, and requires the old Node 16 runtime. We did not read the full documentation on ld-r.org; the score could rise to 3, 'complete but unmaintained', if that documentation turns out to be complete.",
+        "7. Accessibility — 2. No code is required: setup means writing four declarative JavaScript configuration objects, adapted from commented samples. Beyond that, several technical requirements remain: Node 16 installed via nvm, since the codebase does not run on a current Node release, npm, a running application server, and manually resolving port conflicts. The documentation throughout is written for developers."
       ]
     },
     {
@@ -70,24 +336,116 @@
       "description": "A dashboarding system for turning Linked Open Data query results into web-ready data stories.",
       "outputType": "Data stories, queries endpoint",
       "repo": "https://github.com/polifonia-project/dashboard",
-      "scores": { "online": null, "views": null, "ld": null, "extensibility": null, "versatility": null, "maintenance": null, "accessibility": null },
-      "observations": { "online": "TBD", "views": "TBD", "ld": "TBD", "extensibility": "TBD", "versatility": "TBD", "maintenance": "TBD", "accessibility": { "Time to first site": "TBD", "Claims vs. observed": "TBD" } },
+      "scores": {
+        "online": 0,
+        "views": {
+          "CHAD-KG": 3,
+          "OC-Index": 3
+        },
+        "ld": 1,
+        "extensibility": 3,
+        "versatility": 3,
+        "maintenance": 3,
+        "accessibility": 2
+      },
+      "observations": {
+        "online": "The richer CHAD-KG story was exported as HTML, served from MELODY's own static folder, and reloaded after killing the Fuseki process: the chart, table and text-search blocks render completely empty, with no message on the page, while the console shows a connection-refused network error. The exported HTML holds only the query definitions, not frozen results, and loads its scripts from absolute /melody/static/... paths, so it does not work outside the original MELODY instance either. Level 0: blank page, silent failure.",
+        "views": {
+          "CHAD-KG": "Counted, besides the single-block counter story: a table with labels next to the IRIs (26 places, some duplicated — a data/query effect, not a display one) and a text search returning labelled results. Not counted: the chart, an empty canvas whenever its query goes to a live endpoint. Several view types, one interactive, not coordinated → 3.",
+          "OC-Index": "Counted: the counter, a table of titled works, and a text search over titles. Not counted: the chart, for the same reason as CHAD-KG — reproduced across five controlled chart variants regardless of query complexity, a genuine tool bug, not a configuration mistake. Several view types, one interactive, not coordinated → 3."
+        },
+        "ld": "MELODY consumes Linked Data rather than publishing it. The richer stories show entity IRIs next to their labels in tables and text-search results, and each story links its own SPARQL endpoint; the source and user guide confirm these are rendered as links to the IRI itself. Whether the IRI cells are actually clickable is not visible in the screenshots. No entity page of its own and no RDF export: the tool's own paper lists exports as HTML, PDF, JSON, image, embed and CSV with no RDF option.",
+        "extensibility": "New blocks (chart, table, text search) were added through the web form, each driven by a user-written SPARQL query; a user guide and a public story catalogue exist. One real limit found: the text-search placeholder is substituted already quoted, which the field's own hint does not say and which fails silently in the UI. No documented mechanism to add new block types was found.",
+        "versatility": "Counter, table and text-search blocks worked on both graphs (58,115 and 767,412 triples) with only the endpoint URL and the queries changed. The chart failure occurs on both graphs alike, so it is scored under views, not here. One clear limit: granularity, since only what the author's own queries select is shown, with no entity-level browsing.",
+        "maintenance": "ISC licence; peer-reviewed paper (HT '23, DOI) and a Zenodo DOI; an active release (v1.1.0, 2026-02); a user guide, getting-started material and API docs exist. Quality issues found on a fresh clone lower confidence without changing the score: a cookie-path mismatch, a missing static/temp/ folder, a 500 error from an unmatched branch, deep links that hang, the chart bug above, a non-portable HTML export, and README frontmatter still naming an old version.",
+        "accessibility": {
+          "Time to first site": "Stories are built through a graphical web form with no code, but every data block still needs a SPARQL query written by hand, and the tool must be installed from the command line and kept running as a Flask server.",
+          "Claims vs. observed": "A fresh clone needed two workarounds (creating static/temp/, adding the /melody/ path prefix) and publishing needs GitHub OAuth. The README itself addresses 'users familiar with Linked Open Data'. A hosted instance would remove the installation step but not the SPARQL requirement."
+        }
+      },
       "screenshots": [
-        { "src": "assets/img/placeholder/melody-chad-kg.svg", "graph": "chad-kg", "caption": "TBD — MELODY on CHAD-KG" },
-        { "src": "assets/img/placeholder/melody-oc-index.svg", "graph": "oc-index", "caption": "TBD — MELODY on the OpenCitations Index subset" }
+        {
+          "src": "sites/melody/screenshots/chad-kg-story.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG counter story — the minimal single-block demo"
+        },
+        {
+          "src": "sites/melody/screenshots/chad-kg-rich-story.png",
+          "graph": "chad-kg",
+          "caption": "CHAD-KG richer story — labelled table of places"
+        },
+        {
+          "src": "sites/melody/screenshots/oc-index-story.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations counter story"
+        },
+        {
+          "src": "sites/melody/screenshots/oc-index-rich-story.png",
+          "graph": "oc-index",
+          "caption": "OpenCitations richer story — labelled table of works"
+        },
+        {
+          "src": "sites/melody/screenshots/oc-index-search-result.png",
+          "graph": "oc-index",
+          "caption": "Text search for 'protein' returning matching titles"
+        },
+        {
+          "src": "sites/melody/screenshots/chart-working-example.png",
+          "graph": "general",
+          "caption": "A chart that renders correctly only with a self-contained, non-live query — isolating the chart bug"
+        },
+        {
+          "src": "sites/melody/screenshots/export-fuseki-off.png",
+          "graph": "chad-kg",
+          "caption": "Exported HTML reloaded with the endpoint stopped — every data block renders blank"
+        }
+      ],
+      "summary": {
+        "strengths": "Fast to build genuinely varied, labelled views (tables, text search) with no code once queries are written, and the tool is well documented and citable.",
+        "weaknesses": "Charts only render when fed fixed, inline data with no network call; the moment a chart's query is answered by a real round-trip to the SPARQL endpoint — the only realistic way to use this tool — it stays stuck at a broken default size. Exports are not real offline snapshots despite looking like one, and every data block still demands hand-written SPARQL.",
+        "recommendedFor": "Quick, narrative data stories over a graph that already has a stable SPARQL endpoint, where charts are not essential."
+      },
+      "deepDive": [
+        "1. Endpoint independence — 0, tested directly. We exported the richer CHAD-KG story as HTML, served it from MELODY's own static folder, and reloaded it after stopping the underlying Fuseki process. The chart, table and text-search blocks all rendered completely empty, with no message shown on the page, while the browser console reported a connection refused and a failed fetch. The exported HTML only stores the query definitions, not their results, and its scripts are loaded from absolute /melody/static/... paths, so the export does not work independently of the original MELODY instance either. This is a level-0 outcome: a blank page with a silent failure.",
+        "2. Views — CHAD-KG 3, OpenCitations 3. Beyond the single-block counter story, we built one richer story per graph. On both graphs, two further view types count: a table showing labels next to IRIs (26 places on CHAD-KG; titled works on OpenCitations), and a text search returning labelled results ('Agassiz' resolves to 'Louis Agassiz' on CHAD-KG; 'protein' returns matching titles on OpenCitations). A third view type, the chart, does not count: its canvas renders empty on both graphs whenever its data comes from a live endpoint, a bug we reproduced and isolated across five separate chart variants. This gives several view types, one interactive, with no coordination between them, for a score of 3. One further observation: the CHAD-KG table lists a couple of places twice, which is a property of the query or the data rather than of the display.",
+        "3. Linked Data compliance — 1. MELODY is a consumer of Linked Data rather than a publisher of it. The richer stories do show entity IRIs next to their labels, in tables and in text-search results, and each story links to its own SPARQL endpoint; both the source code and the user guide confirm that these are rendered as plain links to the IRI itself. Whether the resulting links are actually clickable is not visible in our screenshots. MELODY has no entity page of its own and offers no RDF export: the tool's own paper lists HTML, PDF, JSON, image, embed and CSV as export formats, with no RDF option, and the absence of entity pages follows directly from its own definition of a story as an ordered list of UI components.",
+        "4. Extensibility — 3. New blocks, chart, table and text search, are added through the web form, each backed by a SPARQL query written by hand; a user guide and a public catalogue of example stories both exist. One real limitation we found: the text-search placeholder is substituted already wrapped in quotes, which the field's own hint text does not mention, and which fails silently from the user's point of view. We found no documented way to add an entirely new block type; doing so would mean editing MELODY's own React components.",
+        "5. Versatility — 3. The counter, table and text-search blocks all worked on both graphs, with only the endpoint URL and the queries changed between a 58,115-triple graph and a 767,412-triple one. The chart failure described under criterion 2 affects both graphs equally, so it does not count against versatility here. The one clear limit is granularity: a story only shows what its author's queries explicitly select, with no general entity-level browsing.",
+        "6. Maintenance & documentation — 3. The project carries the ISC licence and is described in a peer-reviewed paper (HT '23, with a DOI) and a Zenodo record, with an active release (v1.1.0, February 2026) and a user guide, a getting-started guide and API documentation. A fresh clone surfaced several smaller issues: a cookie-path mismatch, a missing static/temp directory, a 500 error from an unhandled branch, deep links that hang, the chart bug described above, a non-portable HTML export, and README front matter still naming an older version. None of these changes the score, since the rubric here concerns documentation, licensing, versioning and activity, all of which are in order; we did not check the issue tracker.",
+        "7. Accessibility — 2. Stories are built through a graphical web form with no code required, but every data block still needs a SPARQL query written by hand, and the tool itself must be installed from the command line and kept running as a Flask server. A fresh clone needed two workarounds, creating a static/temp directory and adding the /melody/ path prefix, and publishing a story requires GitHub OAuth. The README itself is addressed to 'users familiar with Linked Open Data'. A hosted instance of MELODY would remove the installation step, but not the need to write SPARQL."
       ]
     }
   ],
-
   "keyPoints": [
-    "TBD — key finding 1",
-    "TBD — key finding 2",
-    "TBD — key finding 3"
+    "No tool met all criteria: static generation (SPUK) best ensured sustainability and Linked Data compliance, while portal frameworks (SAMPO-UI) offered the richest exploration at the cost of a live SPARQL endpoint.",
+    "The depth of relationships mattered more than graph size: labels placed on intermediate nodes made LD-R's CHAD-KG views unreadable and required extra settings in SAMPO-UI, while size affected only the static generators (Jekyll RDF could not complete the larger graph; SPUK's output reached 3.3GB).",
+    "Ease of use and expressiveness were inversely related: the no-code tools offer fixed views (SPUK) or rely on hand-written SPARQL queries (MELODY), whereas the richest views required reading the tool's source code (SAMPO-UI)."
   ],
-
   "recommendations": [
-    { "profile": "TBD project profile 1", "recommendation": "TBD recommended tool and reason" },
-    { "profile": "TBD project profile 2", "recommendation": "TBD recommended tool and reason" },
-    { "profile": "TBD project profile 3", "recommendation": "TBD recommended tool and reason" }
+    {
+      "profile": "Project without resources to keep an endpoint online after funding ends",
+      "recommendation": "SPUK: fully static output with per-entity RDF and content negotiation, built without code. Best suited to graphs whose entities carry labels, and whose output stays within free hosting limits.",
+      "toolId": "spuk"
+    },
+    {
+      "profile": "Project able to maintain a SPARQL endpoint, seeking rich exploration",
+      "recommendation": "SAMPO-UI: faceted search and coordinated views (tables, charts) added through configuration, provided that a technically skilled team member can invest time in it.",
+      "toolId": "sampo-ui"
+    },
+    {
+      "profile": "Project aiming to communicate selected findings to a broad audience",
+      "recommendation": "MELODY: data stories combining query results and curated text, built through a graphical editor, provided that the endpoint remains online and someone can write SPARQL queries.",
+      "toolId": "melody"
+    },
+    {
+      "profile": "Small, stable graph, with a developer available",
+      "recommendation": "Jekyll RDF: a fully static site without an endpoint, whose pages are freely designed through templates. Suited to graphs that are not expected to grow, since build time increases sharply with graph size, and no per-entity RDF is provided.",
+      "toolId": "jekyll-rdf"
+    },
+    {
+      "profile": "Team needing to browse and check its own data during a project",
+      "recommendation": "LD-R: a single instance, configured without code, provides fast faceted browsing over one or more existing endpoints. Suited to graphs whose entities carry labels directly, and to local or internal use rather than long-term public publication, given that the code base is no longer maintained.",
+      "toolId": "ld-r"
+    }
   ]
 }

@@ -41,15 +41,15 @@ The subset is not stored in this repository: it can be regenerated from the publ
 
 ## Evaluation criteria
 
-Each tool is evaluated on both graphs against seven criteria, each scored 0–5:
+Each tool is evaluated on both graphs against seven criteria, each scored 0–5. Each tool is scored on the configuration actually built for this study, kept minimal and comparable in effort across tools, not on the most the tool could do; capabilities that exist but were not built are reported in the observations, not scored.
 
-1. Endpoint independence: can the site be published and used without a live SPARQL endpoint?
-2. Graph visualisation and other views (faceted search, maps, timelines, tables)
-3. Linked Data compliance (dereferenceable URIs, content negotiation, RDF serialisations)
-4. Extensibility and the effort needed to add a view
-5. Versatility: how the tool handles graphs of different size and data-model complexity
-6. Maintenance and documentation
-7. Accessibility for users without web development skills
+1. **Endpoint independence** — can the site be published and used without a live SPARQL endpoint?
+2. **Visualisation & other views** — which view types (entity pages, lists or tables, faceted search, graph view, maps, timelines, charts, statistics, query page) are readable and usable on each test graph? A view counts only if, on the tested graph with the built configuration, its main identifying text is a label or title rather than a full IRI, its values are complete and not misleading, and it loads in usable time; navigation pages (home, perspective picker) are not views.
+3. **Linked Data compliance** — dereferenceable URIs, content negotiation, RDF serialisations per entity. This is the technical sense of the FAIR principle "Accessible" (data retrievable via a standardised protocol); not to be confused with criterion 7, a different axis.
+4. **Extensibility** — mechanism (templates, components, plugins) and effort needed to add a new view.
+5. **Versatility** — how the tool handles graphs of different size and data-model complexity.
+6. **Maintenance & documentation** — can a technically skilled user fully understand, use and maintain the tool?
+7. **Accessibility for non-developers** — can someone without programming skills publish a site with the tool? This is accessibility for non-expert users, not the FAIR principle "Accessible" (criterion 3 covers that technical sense). Each level adds one requirement (code, then further technical requirements such as SPARQL queries or a heavy runtime stack, then configuration and the command line alone, then a beginner guide, then no command line at all); SPARQL endpoint dependency is scored under criterion 1 only, not here.
 
 The full 0–5 rubric for each criterion is published on the [project website](#project-website) (`docs/data/criteria.json`), not duplicated here.
 

@@ -18,15 +18,16 @@
       "id": "views",
       "name": "Visualisation & other views",
       "short": "Views",
-      "description": "Graph view, facets, maps, timelines, tables.",
+      "description": "Which view types (entity pages, lists or tables, faceted search, graph view, maps, timelines, charts, statistics, query page) are readable and usable on each test graph?",
       "scale": [
-        { "level": 0, "label": "No usable view", "description": "No usable view of the data." },
-        { "level": 1, "label": "Hard to read", "description": "Data shown but hard to read: raw URIs, missing or partial values, whatever the number of views." },
-        { "level": 2, "label": "Readable static pages", "description": "Labels instead of raw URIs, complete values, no interaction beyond links." },
-        { "level": 3, "label": "Readable, limited interaction", "description": "Readable, plus either interaction (search, filters, navigation) on a single view, or several view types without interaction." },
-        { "level": 4, "label": "Interactive but uncoordinated", "description": "Several view types, interactive and readable, but not matched to the data or not coordinated." },
-        { "level": 5, "label": "Coordinated, data-matched views", "description": "Several view types, interactive, chosen to fit the data (e.g. maps for places, timelines for dates) and coordinated: a selection in one view updates the others. Readable labels throughout." }
-      ]
+        { "level": 0, "label": "No view that counts", "description": "No view is readable and usable on the tested graph." },
+        { "level": 1, "label": "One view, no interaction", "description": "One view type counts; no interaction beyond links." },
+        { "level": 2, "label": "One interactive view, or several static", "description": "One view type counts and offers interaction (search, filters, facets, sorting), or several view types count but none is interactive." },
+        { "level": 3, "label": "Several views, interactive", "description": "Several view types count and at least one is interactive." },
+        { "level": 4, "label": "Several interactive views, uncoordinated", "description": "Several view types count and are interactive, but they are not matched to the data or not coordinated." },
+        { "level": 5, "label": "Coordinated, data-matched views", "description": "Several interactive view types that count, chosen to fit the data (e.g. maps for places, timelines for dates) and coordinated: a selection in one view updates the others." }
+      ],
+      "note": "When a view counts: on the tested graph and with the built configuration, (a) its main identifying text, meaning the entity's own name and the items of a list, is a label, a title or the data's own identifier string, not a full IRI; where the data has no label for that entity, the view counts only if its linked values are readable; (b) values are complete and not misleading; (c) it loads in usable time. A view that exists but fails these conditions is reported in the observations and not counted. Navigation pages (home, perspective picker) are not views."
     },
     {
       "id": "ld",
@@ -34,13 +35,14 @@
       "short": "LD compliance",
       "description": "Dereferenceable URIs, content negotiation, RDF serialisations per entity.",
       "scale": [
-        { "level": 0, "label": "No stable page per entity", "description": "No URL to link to or cite." },
-        { "level": 1, "label": "Stable pages, no RDF", "description": "Stable entity pages, with no RDF exposed." },
-        { "level": 2, "label": "Stable pages, graph-level RDF", "description": "Stable entity pages, with RDF only for the whole graph (dump or SPARQL endpoint)." },
+        { "level": 0, "label": "Entities not identifiable", "description": "No entity IRIs are shown or linked (aggregates or labels only)." },
+        { "level": 1, "label": "Source IRIs exposed", "description": "Entity IRIs from the graph are shown as clickable links that dereference wherever they are already published; no page of its own per entity; RDF, if any, only through a link to the endpoint." },
+        { "level": 2, "label": "Stable entity pages, at most graph-level RDF", "description": "A stable URL per entity that can be linked or cited; RDF only for the whole graph (dump or SPARQL endpoint), or none." },
         { "level": 3, "label": "One RDF serialisation per entity", "description": "Downloadable from its page." },
         { "level": 4, "label": "Machine-readable per entity", "description": "Content negotiation in at least one RDF format, or several RDF serialisations per entity as files, linked from the page (e.g. an HTML alternate link)." },
         { "level": 5, "label": "Full Linked Data", "description": "Entity URIs resolve to their pages, and content negotiation returns HTML or RDF (several serialisations) from the same URI." }
-      ]
+      ],
+      "note": "This is the technical sense of the FAIR principle 'Accessible': whether data is retrievable via a standardised protocol and content negotiation. Not to be confused with criterion 7 (Accessibility for non-developers), which is about ease of use for people without programming skills, a different axis entirely."
     },
     {
       "id": "extensibility",
@@ -69,7 +71,7 @@
         { "level": 4, "label": "Full granularity, substantial adaptation needed", "description": "Handles all tested graphs with full granularity and acceptable performance, but moving between them requires substantial adaptation (new configuration, templates or queries)." },
         { "level": 5, "label": "Full granularity, stable, little adaptation", "description": "Handles all tested graphs, from small to medium and from simple to complex data models, keeping the full granularity of the data (or enriching it, e.g. with views specific to the model), with stable performance and little adaptation work." }
       ],
-      "note": "Build times, load times and the largest graph handled are reported in each tool's observations."
+      "note": "Build times, load times and the largest graph handled are reported in each tool's observations. Open point: output size and free-hosting limits are not covered by this scale (see SPUK on OpenCitations)."
     },
     {
       "id": "maintenance",
@@ -90,16 +92,16 @@
       "id": "accessibility",
       "name": "Accessibility for non-developers",
       "short": "Accessibility",
-      "description": "Can someone without programming or server skills publish a site with the tool?",
+      "description": "Can someone without programming skills publish a site with the tool?",
       "scale": [
-        { "level": 0, "label": "Means developing software from scratch", "description": "Building a site means developing software, in several languages and with its own server infrastructure; no beginner material." },
-        { "level": 1, "label": "Coding or server administration required", "description": "Writing code in at least one language, or administering a server; documentation for developers only." },
-        { "level": 2, "label": "No code, but several technical requirements", "description": "No programming, but several technical skills or tools are needed (a local SPARQL endpoint, API keys, Git LFS, a powerful machine); documentation is mostly technical." },
-        { "level": 3, "label": "Config and command line, guided — or GUI needing a server", "description": "No programming, but editing configuration files and using the command line; a standard laptop, no endpoint or server. A step-by-step beginner guide is available. Or: a graphical interface, but an endpoint or server must be set up." },
-        { "level": 4, "label": "No code, single-format beginner material", "description": "No programming and no command line; a standard laptop and free hosting are enough. Beginner material in plain language, but in a single format." },
-        { "level": 5, "label": "No code, multi-format beginner material", "description": "No programming and no command line (graphical interface, web form or ready-to-fork template); a standard laptop and free hosting are enough. Beginner material in several formats (video, illustrated step-by-step guides, workshops or courses)." }
+        { "level": 0, "label": "Means developing software", "description": "Building a site means developing software, in several languages and with its own infrastructure." },
+        { "level": 1, "label": "Code required", "description": "Writing code (templates, components, scripts in a general-purpose or template language), or reading the tool's source code to make it work." },
+        { "level": 2, "label": "No code, several technical requirements", "description": "No code, but configuration files and the command line plus further technical requirements: writing SPARQL queries, a heavy or version-pinned runtime stack (Docker, Node, Ruby toolchain), keeping an application server running, OAuth or API keys, or a powerful machine." },
+        { "level": 3, "label": "Configuration and command line only", "description": "No code and no further technical requirements: configuration files and the command line on a standard laptop with a lightweight setup. Documentation may be technical only." },
+        { "level": 4, "label": "As 3, with a beginner guide", "description": "As level 3, plus a step-by-step guide in plain language for beginners." },
+        { "level": 5, "label": "No code and no command line", "description": "A graphical interface, web form or ready-to-fork template, usable on a standard laptop with free hosting, with beginner material." }
       ],
-      "note": "Assessed on skills, infrastructure and beginner support. Each tool's observations report the time needed to obtain a first working site and whether the tool's accessibility claims match what was observed."
+      "note": "This is accessibility for non-expert users — can someone without programming skills use the tool — not the FAIR principle 'Accessible', which is a technical property of the data (retrievable via a standardised protocol) scored separately under criterion 3, Linked Data compliance. Writing SPARQL queries counts as a technical requirement (level 2), not as code. SPARQL endpoint dependency is scored under criterion 1 (Endpoint independence) only; it does not count for or against a level here. Each tool's observations report the time needed to obtain a first working site."
     }
   ]
 }

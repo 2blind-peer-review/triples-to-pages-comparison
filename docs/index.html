@@ -45,7 +45,8 @@
     <p class="purpose-intro" id="purpose-intro"></p>
     <div class="graph-cards" id="graph-cards" aria-live="polite"></div>
 
-    <div class="detail-panel" id="detail-panel">
+    <div class="panel-backdrop" id="detail-backdrop"></div>
+    <div class="detail-panel modal-panel" id="detail-panel">
       <div class="detail-panel-inner">
         <button class="detail-close" id="detail-close" type="button">Close</button>
         <div id="detail-panel-content"></div>
@@ -62,7 +63,7 @@
     <div class="criteria-grid" id="criteria-grid"></div>
 
     <div class="panel-backdrop" id="criteria-backdrop"></div>
-    <div class="detail-panel" id="criteria-panel">
+    <div class="detail-panel modal-panel" id="criteria-panel">
       <div class="detail-panel-inner">
         <button class="detail-close" id="criteria-panel-close" type="button">Close</button>
         <div id="criteria-panel-content"></div>
@@ -76,6 +77,14 @@
     <h2>Tools</h2>
     <div class="tool-pills" id="tool-pills"></div>
     <div id="tool-blocks"></div>
+
+    <div class="popup-backdrop" id="tooldive-backdrop"></div>
+    <div class="detail-panel popup-panel" id="tooldive-panel">
+      <div class="detail-panel-inner">
+        <button class="detail-close" id="tooldive-close" type="button">Close</button>
+        <div id="tooldive-panel-content"></div>
+      </div>
+    </div>
   </section>
 
   <section id="results" class="section alt">
@@ -92,12 +101,13 @@
     <div class="heatmap-wrap">
       <table class="heatmap" id="heatmap-table"></table>
     </div>
+    <p class="heatmap-note" id="heatmap-note"></p>
 
     <h3>Key takeaways</h3>
     <ul class="key-points" id="key-points"></ul>
 
     <h3>Which tool for which project</h3>
-    <div class="recommendations" id="recommendations"></div>
+    <div class="rec-deck" id="recommendations"></div>
   </section>
 
 </main>
