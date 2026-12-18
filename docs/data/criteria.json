@@ -42,7 +42,7 @@
         { "level": 4, "label": "Machine-readable per entity", "description": "Content negotiation in at least one RDF format, or several RDF serialisations per entity as files, linked from the page (e.g. an HTML alternate link)." },
         { "level": 5, "label": "Full Linked Data", "description": "Entity URIs resolve to their pages, and content negotiation returns HTML or RDF (several serialisations) from the same URI." }
       ],
-      "note": "This is the technical sense of the FAIR principle 'Accessible': whether data is retrievable via a standardised protocol and content negotiation. Not to be confused with criterion 7 (Accessibility for non-developers), which is about ease of use for people without programming skills, a different axis entirely."
+      "note": "RDF for an entity may be served as a document describing that entity alone or together with a small group of related entities. This is the technical sense of the FAIR principle 'Accessible': whether data is retrievable via a standardised protocol and content negotiation. Not to be confused with criterion 7 (Accessibility for non-developers), which is about ease of use for people without programming skills, a different axis entirely."
     },
     {
       "id": "extensibility",
