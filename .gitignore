@@ -1,3 +1,12 @@
 *.nt
 *.progress
+
+# Each docs/sites/<tool>/ is a full local checkout/build of that tool
+# (node_modules, venvs, Docker builds — several GB in total), and each one
+# is itself a git clone (its own .git), so git can only ever track it as an
+# opaque embedded repo, never as individual files. None of it is needed by
+# the published site or the paper anyway: the build notes and screenshots
+# that are needed live in docs/tool-notes/ instead (plain files, not inside
+# any nested repo), kept in sync manually when a tool's README or
+# screenshots change.
 docs/sites/

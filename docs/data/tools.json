@@ -61,29 +61,29 @@
       },
       "screenshots": [
         {
-          "src": "sites/spuk/screenshots/chad-kg-overview.png",
+          "src": "tool-notes/spuk/screenshots/chad-kg-overview.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG overview — counted static view with real stats"
         },
         {
-          "src": "sites/spuk/screenshots/chad-kg-entity.png",
+          "src": "tool-notes/spuk/screenshots/chad-kg-entity.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG entity page — title and linked values are raw URIs, not counted"
         },
         {
-          "src": "sites/spuk/screenshots/oc-index-overview.png",
+          "src": "tool-notes/spuk/screenshots/oc-index-overview.png",
           "graph": "oc-index",
           "caption": "OpenCitations overview — the only counted view on this graph"
         },
         {
-          "src": "sites/spuk/screenshots/oc-index-entity.png",
+          "src": "tool-notes/spuk/screenshots/oc-index-entity.png",
           "graph": "oc-index",
           "caption": "OpenCitations entity page — raw URIs despite dct:title in the data"
         }
       ],
       "summary": {
         "strengths": "Fully static output with no endpoint dependency, working content negotiation down to RDF serialisations per entity, and a minimal, fast build.",
-        "weaknesses": "Views barely work beyond overview stats on the larger graph, in-site documentation pages are placeholders, and the OpenCitations build is far too large for free static hosting.",
+        "weaknesses": "On the larger graph, only the overview statistics remain readable; the in-site documentation pages are placeholders rather than finished guides, and the OpenCitations build exceeds the size that free static hosting comfortably supports.",
         "recommendedFor": "Small, well-labelled graphs that need a fully static, dereferenceable Linked Data site with no server to maintain."
       },
       "deepDive": [
@@ -132,19 +132,19 @@
       },
       "screenshots": [
         {
-          "src": "sites/jekyll-rdf/screenshots/chad-kg-overview.png",
+          "src": "tool-notes/jekyll-rdf/screenshots/chad-kg-overview.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG overview — triple, subject and class counts"
         },
         {
-          "src": "sites/jekyll-rdf/screenshots/chad-kg-entity.png",
+          "src": "tool-notes/jekyll-rdf/screenshots/chad-kg-entity.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG entity page — title resolved via a two-hop label path"
         }
       ],
       "summary": {
         "strengths": "A documented, code-based template mechanism with a real paper and real third-party reuse; produces a genuinely static, dependency-free site on a small graph.",
-        "weaknesses": "Could not finish building the larger graph at all within a feasible time, ships no default views, and needs a working Ruby/Bundler toolchain plus hand-written templates to produce anything.",
+        "weaknesses": "Building the larger graph did not complete within a practical amount of time, the tool ships no default views, and producing any output requires a working Ruby/Bundler toolchain plus templates written by hand.",
         "recommendedFor": "Small, fixed graphs where a developer is available to write templates and graph growth is not expected."
       },
       "deepDive": [
@@ -193,49 +193,49 @@
       },
       "screenshots": [
         {
-          "src": "sites/sampo-ui/screenshots/chad-kg-home.png",
+          "src": "tool-notes/sampo-ui/screenshots/chad-kg-home.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG portal home"
         },
         {
-          "src": "sites/sampo-ui/screenshots/chad-kg-facets.png",
+          "src": "tool-notes/sampo-ui/screenshots/chad-kg-facets.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG faceted search — one text facet, paged table"
         },
         {
-          "src": "sites/sampo-ui/screenshots/chad-kg-instance.png",
+          "src": "tool-notes/sampo-ui/screenshots/chad-kg-instance.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG instance page"
         },
         {
-          "src": "sites/sampo-ui/screenshots/oc-index-home.png",
+          "src": "tool-notes/sampo-ui/screenshots/oc-index-home.png",
           "graph": "oc-index",
           "caption": "OpenCitations portal home"
         },
         {
-          "src": "sites/sampo-ui/screenshots/oc-index-facets.png",
+          "src": "tool-notes/sampo-ui/screenshots/oc-index-facets.png",
           "graph": "oc-index",
           "caption": "OpenCitations faceted search"
         },
         {
-          "src": "sites/sampo-ui/screenshots/oc-index-instance.png",
+          "src": "tool-notes/sampo-ui/screenshots/oc-index-instance.png",
           "graph": "oc-index",
           "caption": "OpenCitations instance page"
         },
         {
-          "src": "sites/sampo-ui/screenshots/oc-index-chart-byyear.png",
+          "src": "tool-notes/sampo-ui/screenshots/oc-index-chart-byyear.png",
           "graph": "oc-index",
           "caption": "Publications-by-year chart, unfiltered (25,990 works)"
         },
         {
-          "src": "sites/sampo-ui/screenshots/oc-index-chart-byyear-filtered.png",
+          "src": "tool-notes/sampo-ui/screenshots/oc-index-chart-byyear-filtered.png",
           "graph": "oc-index",
           "caption": "Same chart, coordinated with the title facet filtered to 'protein' (285 works)"
         }
       ],
       "summary": {
         "strengths": "Configuration-only extensibility proven in practice (a coordinated chart view was added with no code), and real third-party reuse in the Sampo portal family.",
-        "weaknesses": "Hard dependency on a live SPARQL endpoint with weak failure handling, and getting facets, labels and charts working correctly required reading the application's own source code repeatedly.",
+        "weaknesses": "It depends on a live SPARQL endpoint and does not yet handle its absence gracefully, and getting facets, labels and charts to work correctly required reading the application's own source code several times.",
         "recommendedFor": "Research groups that can run and maintain a SPARQL endpoint long-term and want rich, coordinated faceted/chart exploration built mostly through configuration."
       },
       "deepDive": [
@@ -284,39 +284,39 @@
       },
       "screenshots": [
         {
-          "src": "sites/ld-r/screenshots/home.png",
+          "src": "tool-notes/ld-r/screenshots/home.png",
           "graph": "general",
           "caption": "LD-R's static, dataset-independent landing page"
         },
         {
-          "src": "sites/ld-r/screenshots/chad-kg-browse.png",
+          "src": "tool-notes/ld-r/screenshots/chad-kg-browse.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG list view — identifiers only, not counted"
         },
         {
-          "src": "sites/ld-r/screenshots/chad-kg-entity.png",
+          "src": "tool-notes/ld-r/screenshots/chad-kg-entity.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG entity page — raw IRI title, linked resources show as '1'"
         },
         {
-          "src": "sites/ld-r/screenshots/datasets-page.png",
+          "src": "tool-notes/ld-r/screenshots/datasets-page.png",
           "graph": "general",
           "caption": "/datasets listing — only OpenCitations is listed; CHAD-KG reachable only via hidden routes"
         },
         {
-          "src": "sites/ld-r/screenshots/oc-index-browse.png",
+          "src": "tool-notes/ld-r/screenshots/oc-index-browse.png",
           "graph": "oc-index",
           "caption": "OpenCitations list view — labelled by citation identifier, counted"
         },
         {
-          "src": "sites/ld-r/screenshots/oc-index-entity.png",
+          "src": "tool-notes/ld-r/screenshots/oc-index-entity.png",
           "graph": "oc-index",
           "caption": "OpenCitations entity page — cited/citing works shown by title, counted"
         }
       ],
       "summary": {
         "strengths": "Fast, no-restart handling of two very different graphs from one running instance, plus a working (if undocumented) per-entity RDF export route.",
-        "weaknesses": "Stale dependencies with many known vulnerabilities, no recent maintenance, and single-hop label resolution that breaks views entirely on a graph with multi-hop labels.",
+        "weaknesses": "Its dependencies are outdated, with a number of known vulnerabilities, the project has seen no recent maintenance, and its single-hop label resolution leaves views unreadable on a graph whose labels sit further away.",
         "recommendedFor": "Graphs whose entities have single-hop labels, where a quick faceted browse/preview interface matters more than long-term maintenance."
       },
       "deepDive": [
@@ -365,44 +365,44 @@
       },
       "screenshots": [
         {
-          "src": "sites/melody/screenshots/chad-kg-story.png",
+          "src": "tool-notes/melody/screenshots/chad-kg-story.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG counter story — the minimal single-block demo"
         },
         {
-          "src": "sites/melody/screenshots/chad-kg-rich-story.png",
+          "src": "tool-notes/melody/screenshots/chad-kg-rich-story.png",
           "graph": "chad-kg",
           "caption": "CHAD-KG richer story — labelled table of places"
         },
         {
-          "src": "sites/melody/screenshots/oc-index-story.png",
+          "src": "tool-notes/melody/screenshots/oc-index-story.png",
           "graph": "oc-index",
           "caption": "OpenCitations counter story"
         },
         {
-          "src": "sites/melody/screenshots/oc-index-rich-story.png",
+          "src": "tool-notes/melody/screenshots/oc-index-rich-story.png",
           "graph": "oc-index",
           "caption": "OpenCitations richer story — labelled table of works"
         },
         {
-          "src": "sites/melody/screenshots/oc-index-search-result.png",
+          "src": "tool-notes/melody/screenshots/oc-index-search-result.png",
           "graph": "oc-index",
           "caption": "Text search for 'protein' returning matching titles"
         },
         {
-          "src": "sites/melody/screenshots/chart-working-example.png",
+          "src": "tool-notes/melody/screenshots/chart-working-example.png",
           "graph": "general",
           "caption": "A chart that renders correctly only with a self-contained, non-live query — isolating the chart bug"
         },
         {
-          "src": "sites/melody/screenshots/export-fuseki-off.png",
+          "src": "tool-notes/melody/screenshots/export-fuseki-off.png",
           "graph": "chad-kg",
           "caption": "Exported HTML reloaded with the endpoint stopped — every data block renders blank"
         }
       ],
       "summary": {
         "strengths": "Fast to build genuinely varied, labelled views (tables, text search) with no code once queries are written, and the tool is well documented and citable.",
-        "weaknesses": "Charts only render when fed fixed, inline data with no network call; the moment a chart's query is answered by a real round-trip to the SPARQL endpoint — the only realistic way to use this tool — it stays stuck at a broken default size. Exports are not real offline snapshots despite looking like one, and every data block still demands hand-written SPARQL.",
+        "weaknesses": "Charts render correctly only with fixed, inline data; once a chart's query is answered by a live round-trip to the SPARQL endpoint, the usual way of using this tool, it stays at a small default size instead of resizing. Exported stories look like offline snapshots but are not, and every data block still requires a SPARQL query written by hand.",
         "recommendedFor": "Quick, narrative data stories over a graph that already has a stable SPARQL endpoint, where charts are not essential."
       },
       "deepDive": [
