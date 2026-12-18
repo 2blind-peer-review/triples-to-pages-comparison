@@ -267,17 +267,24 @@ a:hover { color: var(--accent); }
 .detail-panel.open .detail-panel-inner { padding: 32px 32px 28px; }
 .detail-close {
   position: absolute;
-  top: 16px; right: 18px;
-  font-size: 0.85rem;
+  top: 14px; right: 14px;
+  z-index: 110;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  line-height: 1;
   font-weight: 600;
   color: var(--text-muted);
   background: var(--bg-alt);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(27, 74, 95, 0.15);
   cursor: pointer;
 }
-.detail-close:hover { color: var(--accent-dark); }
+.detail-close:hover { color: var(--accent-dark); background: var(--bg); }
 #detail-panel-content h3 {
   margin: 0 36px 16px 0;
   font-size: 1.2rem;
@@ -633,10 +640,14 @@ table.comparison-table td.row-head {
   margin-bottom: 14px;
 }
 
+.score-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 28px;
+}
 table.score-table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
-  margin-bottom: 28px;
   font-size: 0.92rem;
 }
 table.score-table caption { caption-side: top; text-align: left; }

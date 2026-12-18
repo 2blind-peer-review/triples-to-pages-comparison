@@ -757,7 +757,7 @@
         );
       });
       table.appendChild(tbody);
-      block.appendChild(table);
+      block.appendChild(el("div", { class: "score-table-wrap" }, [table]));
 
       if (tool.screenshots && tool.screenshots.length) {
         block.appendChild(buildCarousel(tool));
