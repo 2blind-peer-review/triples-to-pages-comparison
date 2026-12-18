@@ -177,7 +177,7 @@
         "accessibility": 1
       },
       "observations": {
-        "online": "[I] An endpoint is required at run time (Fuseki reached via host.docker.internal); behaviour with the endpoint down was not directly tested. Indirect evidence points to 0–1: a failed config fetch was caught and swallowed, leaving the UI permanently stuck on the loading spinner, and the OpenCitations client showed a blank page with no console error while querying the wrong backend. Proposed 1, pending a direct test with the endpoint stopped.",
+        "online": "An endpoint is required at run time (Fuseki reached via host.docker.internal). We did not test behaviour with the endpoint down directly; this score is inferred from indirect evidence: a failed config fetch was caught and swallowed, leaving the UI stuck on the loading spinner, and the OpenCitations client showed a blank page with no console error while querying the wrong backend. We assign 1, pending a direct test.",
         "views": {
           "CHAD-KG": "Counted: faceted search with a paged result table (one text facet; labels and titles) and the instance page. Several view types, one interactive → 3. Caveats: missing values render as '-', some labels are bare identifiers, and one instance header differed slightly from its own Label row.",
           "OC-Index": "[borderline, resolved upward] Counted: the same facets/table and instance page, plus a new 'Publications by year' bar chart placed next to the table. Filtering the title facet to 'protein' redraws both the table (285 works) and the chart — a real case of a selection in one view updating the others, with a view chosen to fit the data. Resolved upward to 5 because the coordination was demonstrated on real data, not just claimed; a stricter reading would give 4, since coordination runs one way only and there is a single facet. CHAD-KG got no comparable chart: no dimension in that graph fit as well as publication year does here."
@@ -268,13 +268,13 @@
         "accessibility": 2
       },
       "observations": {
-        "online": "[I] An endpoint is required at run time. Behaviour with the endpoint down was not directly tested; 1 is proposed by analogy with SAMPO-UI, pending a direct test.",
+        "online": "An endpoint is required at run time. We did not test behaviour with the endpoint down directly; this score of 1 is inferred by analogy with SAMPO-UI, pending a direct test.",
         "views": {
           "CHAD-KG": "Nothing counts. List items are identifier URIs or a bare '1', and on entity pages the title is the raw IRI and every linked resource displays as '1', because resourceLabelProperty only follows a single hop while CHAD's labels sit two hops away → 0.",
           "OC-Index": "Counted: the list view (rows labelled by citation identifier, with filter and pagination) and the entity page (citations have no label in the data, so cited/citing works are shown by title). Several view types, interactive → 3."
         },
         "ld": "Stable entity URLs (/dataset/<n>/resource/<uri>). An undocumented /export/NTriples/<dataset>/<uri> route returns an N-Triples neighbourhood dump, reachable only via a hidden link; Accept-header content negotiation does not work. Tested on CHAD-KG only; OpenCitations not verified.",
-        "extensibility": "[I] Both portals were configured with no code, through four configs/*.js files with clear commented samples, with reactors and viewers chosen by configuration. Component-based code extension is documented on the tool's own website, but only the Quick Start was read, and no third-party reuse was verified — confirm after reading the fuller ld-r.org documentation.",
+        "extensibility": "Both portals were configured with no code, through four configs/*.js files with clear commented samples, with reactors and viewers chosen by configuration. The tool's own website documents a further, component-based extension mechanism for code-level changes, but we only read its Quick Start section and found no third-party reuse to confirm it in practice; this score is inferred, to be confirmed after reading the fuller ld-r.org documentation.",
         "versatility": "One running instance served both graphs with no restart; response times 0.11–1.0s on both. One clear limit: the complex CHAD-KG data model loses granularity (single-hop labels only), and CHAD is only reachable via routes found by reading the page HTML, since the /datasets listing itself only lists OpenCitations.",
         "maintenance": "Apache 2.0 licence; peer-reviewed paper (SEMANTiCS 2017). Last tag 2020, last human commit 2022 — inactive. A fresh npm install reports 148 vulnerabilities (40 critical) and needs the old Node 16 runtime. Documentation on ld-r.org was not fully read; could rise to 3 ('complete but unmaintained') if that proves complete.",
         "accessibility": {
